@@ -14,7 +14,7 @@
 
 - `?refundView=v0&rcVariant=3#/data/refund-analysis`：保留原产品布局。
 - `?refundView=review&rcVariant=3#/data/refund-analysis`：按Figma退款分析1440／1920默认稿、SKU及原因展开／悬停稿展示。设计稿商品详情抽屉已废弃，不实现。
-- `?refundView=advice&rcVariant=3#/data/refund-analysis`：沿用设计评审稿布局，在核心数据与TOP退款商品之间展示「退款优化」任务卡，隐藏页面内的AI摘要横条。建议卡显示与筛选独立的固定示例数据，操作按钮显示演示提示。
+- `?refundView=advice&rcVariant=3#/data/refund-analysis`：核心数据标题旁的「帮我分析数据」打开得参谋退款分析抽屉。核心数据与TOP退款商品之间展示「退款优化」任务卡，使用与筛选独立的固定示例数据，卡片操作按钮显示演示提示。
 
 设计评审稿的时间筛选位于口径之后，AI横条独占一行；四张卡片内的四指标使用浅灰小卡与青色选中框，周期变化使用涨跌箭头。卡片在1440下局部横滚、1920下完整展示；趋势显示当前周期的面积、动态标题和悬浮指示线。商品搜索用回车或搜索图标生效，原因气泡为双列完整内容；原因按每页5个一级分类展示，展开子项不占额外分类页数。顶部“指标说明”复用原有弹窗。图标的来源节点和原始尺寸在 `assets/refund-review/manifest.json`，没有运行时Figma临时资源。
 

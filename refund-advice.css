@@ -1,3 +1,24 @@
+body[data-demo-page="analysis"][data-refund-view="advice"] .overview .overview-head {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--dw-space-12);
+}
+
+.btn.refund-advice-analyze {
+  gap: var(--dw-space-6);
+  padding-inline: var(--dw-space-12);
+  border-color: var(--dw-color-success-border);
+  background: var(--dw-color-brand-subtle);
+  color: #07565b;
+}
+
+.btn.refund-advice-analyze:hover:not(:disabled) {
+  border-color: var(--dw-color-brand);
+  background: #e6fbfb;
+  color: #07565b;
+}
+
 .refund-advice-heading,
 .refund-advice-card-heading {
   display: flex;

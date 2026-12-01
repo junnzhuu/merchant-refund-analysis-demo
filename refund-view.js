@@ -25,6 +25,7 @@
     const choices = [...menu.querySelectorAll('[data-refund-view-choice]')];
     const definitions = document.getElementById('definitions');
     const aiSummary = document.getElementById('refundAiSummary');
+    const aiAnalyze = document.getElementById('refundAiAnalyze');
     const optimization = document.getElementById('refundOptimization');
     const definitionClass = definitions?.className;
     const definitionHome = definitions ? document.createComment('refund definitions original location') : null;
@@ -79,8 +80,10 @@
         bridge.suspend();
         active = value;
         document.body.dataset.refundView = value;
-        aiSummary.hidden = value === 'advice';
-        optimization.hidden = value !== 'advice';
+        const advice = value === 'advice';
+        aiSummary.hidden = advice;
+        aiAnalyze.hidden = !advice;
+        optimization.hidden = !advice;
         adaptSharedControls(value);
         const [, label, shortLabel] = option;
         toggle.querySelector('.refund-view-current').textContent = shortLabel;

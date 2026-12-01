@@ -36,11 +36,14 @@
       navigate('analysis');
     }
   });
-  document.querySelector('#refundAiSummary .refund-ai-summary-copy').innerHTML = window.RefundAiDemo.summaryMarkup(window.RefundAiDemo.createReport(window.RefundModel, bridge.getData()));
-  document.getElementById('refundAiSummary').addEventListener('click', event => {
+  const aiSummary = document.getElementById('refundAiSummary');
+  aiSummary.querySelector('.refund-ai-summary-copy').innerHTML = window.RefundAiDemo.summaryMarkup(window.RefundAiDemo.createReport(window.RefundModel, bridge.getData()));
+  function openRefundAnalysis(event) {
     bridge.suspend();
     ai.open({sourceLabel: LABELS.analysis, opener: event.currentTarget});
-  });
+  }
+  aiSummary.addEventListener('click', openRefundAnalysis);
+  document.getElementById('refundAiAnalyze').addEventListener('click', openRefundAnalysis);
   const sales = window.AfterSalesDemo.mount({
     root: salesRoot,
     getReport: () => window.RefundAiDemo.createReport(window.RefundModel, bridge.getData()),
