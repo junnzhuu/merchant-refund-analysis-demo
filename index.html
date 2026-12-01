@@ -15,7 +15,8 @@
   <link rel="stylesheet" href="return-center-shell.css?v=spring-protocol-1">
   <link rel="stylesheet" href="return-center-variants.css?v=20261105-entry-options-2">
   <link rel="stylesheet" href="assistant-replica.css?v=20261109-card-heading-1">
-  <link rel="stylesheet" href="refund-review.css?v=refund-product-columns-1">
+  <link rel="stylesheet" href="refund-review.css?v=refund-advice-1">
+  <link rel="stylesheet" href="refund-advice.css?v=refund-advice-1">
   <link rel="stylesheet" href="refund-view.css?v=20261109-review-1">
   <link rel="stylesheet" href="home-page.css?v=home-dashboard-3">
   <link rel="stylesheet" href="home-metrics.css?v=home-dashboard-2">
@@ -117,6 +118,64 @@
       <div class="metric-scroll"><div class="metric-grid" id="metrics"></div></div>
       <div class="chart-head"><h3 id="trendHeading">数据趋势</h3></div>
       <div class="trend" id="trend"></div>
+    </section>
+
+    <section class="panel refund-advice" id="refundOptimization" aria-labelledby="refundOptimizationTitle" hidden>
+      <header class="refund-advice-heading">
+        <h2 id="refundOptimizationTitle">退款优化</h2>
+        <span>示例数据</span>
+      </header>
+      <div class="refund-advice-grid">
+        <article class="refund-advice-card">
+          <header class="refund-advice-card-heading">
+            <h3>配置授权退差</h3>
+            <span class="refund-advice-period">近30天</span>
+          </header>
+          <dl class="refund-advice-metrics refund-advice-metrics-three">
+            <div><dt>成交订单</dt><dd>26,465 <small>笔</small></dd></div>
+            <div><dt>因竞价降价退货或取消</dt><dd>5,308 <small>笔</small></dd></div>
+            <div><dt>流失 GMV</dt><dd>¥1,757,701</dd></div>
+          </dl>
+          <p class="refund-advice-note">配置授权退差后，消费者可在授权金额范围内申请退差价。</p>
+          <div class="refund-advice-actions">
+            <button type="button" class="refund-advice-action refund-advice-action-primary" data-advice-action="立即设置">立即设置</button>
+          </div>
+        </article>
+        <article class="refund-advice-card">
+          <header class="refund-advice-card-heading"><h3>关注物流/发货风险</h3></header>
+          <p class="refund-advice-insight">24 小时内发货，退款率最高可降低 <strong>17.72%</strong></p>
+          <dl class="refund-advice-metrics">
+            <div><dt>发货风险订单</dt><dd>5 <small>笔</small></dd></div>
+            <div><dt>物流异常订单</dt><dd>1 <small>笔</small></dd></div>
+          </dl>
+          <div class="refund-advice-actions">
+            <button type="button" class="refund-advice-action" data-advice-action="优先发货">优先发货</button>
+            <button type="button" class="refund-advice-action" data-advice-action="物流核查">物流核查</button>
+          </div>
+        </article>
+        <article class="refund-advice-card">
+          <header class="refund-advice-card-heading">
+            <span class="refund-advice-tag">高退原因</span><h3>交付时效改进</h3>
+          </header>
+          <div class="refund-advice-product">
+            <div>
+              <p class="refund-advice-insight"><b>发货慢</b>相关退款订单占全店 <b>2.38%</b>，位列店铺退款原因 <b>TOP2</b>。</p>
+              <p class="refund-advice-impact">优化后日均退款金额最高可减少 <strong>¥14.14</strong></p>
+            </div>
+            <img src="assets/home/product-2.jpg" width="64" height="72" alt="示例商品" loading="lazy">
+          </div>
+          <div class="refund-advice-actions">
+            <div class="refund-advice-action-group">
+              <button type="button" class="refund-advice-action" data-advice-action="订单管理">订单管理</button>
+              <button type="button" class="metric-definition refund-advice-help" data-definition="advice|orderManagement" aria-label="订单管理说明" aria-describedby="metricTooltip"><span aria-hidden="true">?</span></button>
+            </div>
+            <div class="refund-advice-action-group">
+              <button type="button" class="refund-advice-action" data-advice-action="自动发货">自动发货</button>
+              <button type="button" class="metric-definition refund-advice-help" data-definition="advice|automaticShipping" aria-label="自动发货说明" aria-describedby="metricTooltip"><span aria-hidden="true">?</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="panel products" aria-labelledby="topProductsTitle">
@@ -429,8 +488,8 @@
   <script src="metric-definitions.js?v=core-tooltip-copy-2"></script>
   <script src="date-picker.js?v=20261110-date-presets-1"></script>
   <script src="refund-export.js?v=20261112-refund-stages-1"></script>
-  <script src="app.js?v=refund-help-tables-1"></script>
-  <script src="refund-view.js?v=spring-protocol-1"></script>
+  <script src="app.js?v=refund-advice-1"></script>
+  <script src="refund-view.js?v=refund-advice-1"></script>
   <script src="return-center-variants.js?v=20261110-date-presets-1"></script>
   <script src="return-center.js?v=20261105-entry-options-2"></script>
   <script src="assistant-replica.js?v=20261109-card-heading-1"></script>
@@ -440,6 +499,6 @@
   <script src="home-page.js?v=home-dashboard-3"></script>
   <script src="home-metrics.js?v=home-dashboard-2"></script>
   <script src="protocol-manager.js?v=spring-protocol-11"></script>
-  <script src="demo-router.js?v=spring-protocol-1"></script>
+  <script src="demo-router.js?v=refund-advice-1"></script>
 </body>
 </html>

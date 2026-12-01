@@ -1,0 +1,224 @@
+.refund-advice-heading,
+.refund-advice-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dw-space-8);
+}
+
+.refund-advice-heading {
+  justify-content: space-between;
+  margin-bottom: var(--dw-space-12);
+}
+
+.refund-advice-heading h2,
+.refund-advice-card-heading h3 { margin: 0; }
+
+.refund-advice-heading > span,
+.refund-advice-period {
+  color: var(--dw-color-text-secondary);
+  font-size: var(--dw-font-body-sm-size);
+}
+
+.refund-advice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--dw-space-12);
+}
+
+.refund-advice-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dw-space-12);
+  min-width: 0;
+  padding: var(--dw-space-16);
+  border: 1px solid #e1e9f6;
+  border-radius: var(--dw-radius-lg);
+  background: linear-gradient(155deg, #f5f8ff, var(--dw-color-surface) 66%);
+}
+
+.refund-advice-card-heading h3 {
+  color: var(--dw-color-text);
+  font-size: var(--dw-font-title-md-size);
+  font-weight: var(--dw-font-weight-semibold);
+  line-height: var(--dw-font-title-md-line-height);
+}
+
+.refund-advice-period { margin-inline-start: auto; }
+
+.refund-advice-tag {
+  padding: 0 var(--dw-space-6);
+  border-radius: var(--dw-radius-sm);
+  background: #e6eeff;
+  color: var(--dw-color-info);
+  font-size: var(--dw-font-body-sm-size);
+  line-height: var(--dw-font-body-sm-line-height);
+}
+
+.refund-advice-metrics,
+.refund-advice-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dw-space-8);
+  margin: 0;
+}
+
+.refund-advice-metrics-three {
+  grid-template-columns: minmax(min-content, .85fr) minmax(min-content, 1.15fr) minmax(min-content, 1.05fr);
+}
+
+.refund-advice-metrics > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--dw-space-4);
+  padding: var(--dw-space-8);
+  border-radius: var(--dw-radius-sm);
+  background: var(--dw-color-canvas);
+}
+
+.refund-advice-metrics dt {
+  color: var(--dw-color-text-secondary);
+  font-size: var(--dw-font-body-sm-size);
+  line-height: 18px;
+}
+
+.refund-advice-metrics dd {
+  margin: 0;
+  color: var(--dw-color-text);
+  font-family: var(--dw-font-en);
+  font-size: var(--dw-font-number-md-size);
+  font-weight: var(--dw-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.3px;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.refund-advice-metrics small {
+  color: var(--dw-color-text-secondary);
+  font-size: var(--dw-font-body-sm-size);
+  font-weight: var(--dw-font-weight-regular);
+}
+
+.refund-advice-note,
+.refund-advice-insight,
+.refund-advice-impact { margin: 0; }
+
+.refund-advice-note {
+  color: var(--dw-color-text-secondary);
+  font-size: var(--dw-font-body-sm-size);
+  line-height: var(--dw-font-body-sm-line-height);
+}
+
+.refund-advice-insight,
+.refund-advice-impact {
+  color: var(--dw-color-text);
+  font-size: var(--dw-font-body-md-size);
+  line-height: var(--dw-font-body-md-line-height);
+}
+
+.refund-advice-card strong {
+  color: #b44d0c;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.refund-advice-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--dw-space-12);
+}
+
+.refund-advice-product img {
+  border-radius: var(--dw-radius-sm);
+  background: var(--dw-color-canvas);
+  object-fit: cover;
+}
+
+.refund-advice-impact { margin-top: var(--dw-space-8); }
+
+.refund-advice-actions { margin-top: auto; }
+
+.refund-advice-action,
+.refund-advice-action-group {
+  min-height: var(--dw-control-height);
+  border: 1px solid var(--dw-color-info-border);
+  border-radius: var(--dw-radius-sm);
+  background: var(--dw-color-surface);
+  color: var(--dw-color-info);
+}
+
+.refund-advice-action {
+  padding: var(--dw-space-4) var(--dw-space-8);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.refund-advice-action-primary {
+  justify-self: start;
+  padding-inline: var(--dw-space-16);
+  background: var(--dw-color-info-background);
+  font-weight: var(--dw-font-weight-medium);
+}
+
+.refund-advice-action:hover,
+.refund-advice-action-group:hover { background: var(--dw-color-info-background); }
+
+.refund-advice-action-group {
+  position: relative;
+}
+
+.refund-advice-action-group > .refund-advice-action {
+  width: 100%;
+  min-height: calc(var(--dw-control-height) - 2px);
+  padding-inline: 0 var(--dw-space-24);
+  border: 0;
+  background: transparent;
+}
+
+.refund-advice .refund-advice-help {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(50% + 14px);
+  transform: translateY(-50%);
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  color: var(--dw-color-info);
+}
+
+.refund-advice-help span {
+  display: grid;
+  width: 14px;
+  height: 14px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 10px;
+  line-height: 12px;
+}
+
+.refund-advice :is(.refund-advice-action, .refund-advice-help):focus-visible {
+  outline: 2px solid var(--dw-color-info);
+  outline-offset: 2px;
+}
+
+@container (max-width: 300px) {
+  .refund-advice-metrics-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .refund-advice-metrics-three > div:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  body[data-demo-page="analysis"][data-refund-view="advice"] .product-controls { flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .refund-advice-card { padding: var(--dw-space-12); }
+  .refund-advice-metrics > div { padding: var(--dw-space-6); }
+  .refund-advice-metrics dd { font-size: 17px; }
+}

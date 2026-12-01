@@ -2,8 +2,9 @@
   'use strict';
 
   const OPTIONS = [
-    ['v0', '产品原型v0'],
-    ['review', '设计评审稿']
+    ['v0', '产品原型v0', 'v0'],
+    ['review', '设计评审稿', '评审稿'],
+    ['advice', '经营建议布点版本', '经营建议']
   ];
   const STORAGE_KEY = 'refund-analysis-view';
   const validView = value => OPTIONS.some(([key]) => key === value);
@@ -23,6 +24,8 @@
     const menu = picker.querySelector('.refund-view-menu');
     const choices = [...menu.querySelectorAll('[data-refund-view-choice]')];
     const definitions = document.getElementById('definitions');
+    const aiSummary = document.getElementById('refundAiSummary');
+    const optimization = document.getElementById('refundOptimization');
     const definitionClass = definitions?.className;
     const definitionHome = definitions ? document.createComment('refund definitions original location') : null;
     if (definitions) definitions.before(definitionHome);
@@ -47,7 +50,7 @@
     }
 
     function adaptSharedControls(value) {
-      const review = value === 'review';
+      const review = value === 'review' || value === 'advice';
       for (const [id, label] of [['brandSelect', '全部品牌'], ['categorySelect', '全部类目'], ['channelSelect', '全部出价渠道']]) {
         const select = document.getElementById(id);
         if (select?.options.length) select.options[0].textContent = review ? label : '全部';
@@ -69,15 +72,19 @@
     }
 
     function setView(value, persist = true) {
-      if (!validView(value)) return false;
+      const option = OPTIONS.find(([key]) => key === value);
+      if (!option) return false;
       if (active !== value) {
         const scroll = { left: global.scrollX, top: global.scrollY };
         bridge.suspend();
         active = value;
         document.body.dataset.refundView = value;
+        aiSummary.hidden = value === 'advice';
+        optimization.hidden = value !== 'advice';
         adaptSharedControls(value);
-        toggle.querySelector('.refund-view-current').textContent = value === 'review' ? '评审稿' : 'v0';
-        toggle.title = OPTIONS.find(([key]) => key === value)[1] + '，点击切换';
+        const [, label, shortLabel] = option;
+        toggle.querySelector('.refund-view-current').textContent = shortLabel;
+        toggle.title = label + '，点击切换';
         choices.forEach(choice => choice.setAttribute('aria-checked', String(choice.dataset.refundViewChoice === value)));
         if (isAnalysisRoute()) {
           bridge.resume();

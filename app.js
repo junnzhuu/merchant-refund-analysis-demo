@@ -18,7 +18,7 @@ function queryFor(start,end){const signature=JSON.stringify([state.basis,state.p
 function rowsFor(start,end){return queryFor(start,end).refunds}
 function currentRows(){return rowsFor(...range())}
 function byGroup(rows,fn){const map=new Map();for(const r of uniqueRecords(rows)){const key=fn(r);if(!map.has(key))map.set(key,[]);map.get(key).push(r)}return[...map].map(([key,items])=>({key,items,amount:total(items),count:count(items)}))}
-const isReviewView=()=>document.body.dataset.refundView==='review';
+const isReviewView=()=>['review','advice'].includes(document.body.dataset.refundView);
 function changeText(value,previous,complete=true){
  const c=M.change(value,previous,complete),review=isReviewView();
  const arrow=review&&c.value!==null&&c.value!==0?`<span class="change-arrow"><img src="assets/refund-review/${c.value>0?'up':'down'}.svg" width="10" height="10" alt="${c.value>0?'上升':'下降'}"></span>`:'';
@@ -259,6 +259,10 @@ const productMetricDefinitions={
  paid:['所选日期内，商品所有支付成功的子订单数，按子订单号去重，包含退货退款订单。'],
  reasons:['在当前筛选条件下，退款原因占比＝该原因的退款金额 ÷ 对应商品或规格的退款总金额。']
 };
+const adviceDefinitions = {
+ orderManagement: ['查看待发货订单，优先处理临近发货时限的订单。'],
+ automaticShipping: ['为符合条件的订单配置自动发货，减少手动处理等待时间。']
+};
 const metricTooltip=document.createElement('div');metricTooltip.id='metricTooltip';metricTooltip.className='metric-tooltip';metricTooltip.role='tooltip';metricTooltip.hidden=true;document.body.appendChild(metricTooltip);
 let tooltipAnchor=null,tooltipTimer;
 function hideMetricTooltip(){clearTimeout(tooltipTimer);if(typeof metricTooltip!=='undefined'){metricTooltip.hidden=true;tooltipAnchor=null}}
@@ -267,7 +271,7 @@ function showMetricTooltip(anchor){
  if(metric==='type'){
   metricTooltip.innerHTML=`<p>${escapeHTML(refundTypeDefinitions[type])}</p>`;
  }else{
-  const paragraphs=RefundMetricDefinitions[metric]||productMetricDefinitions[metric];
+  const paragraphs=type==='advice'?adviceDefinitions[metric]:RefundMetricDefinitions[metric]||productMetricDefinitions[metric];
   metricTooltip.innerHTML=paragraphs.map(paragraph=>`<p>${escapeHTML(paragraph)}</p>`).join('');
  }
  metricTooltip.hidden=false;
