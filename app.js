@@ -74,7 +74,13 @@ function renderTrend(current,previous){
  const values=cur.filter(v=>v!==null),max=Math.max(...values,isRateMetric(state.metric)?.01:1);
  const amountStep=review&&max>=4000?1000:100;
  const step=state.metric==='amount'?Math.max(amountStep,Math.ceil(max/4/amountStep)*amountStep):isRateMetric(state.metric)?Math.max(.01,Math.ceil(max/4/.01)*.01):Math.max(1,Math.ceil(max/4));
- const upper=step*4,W=Math.max(800,Math.round($('#trend').getBoundingClientRect().width||1500)),H=review?264:280,L=review?56:64,R=16,T=24,B=40,x=i=>labels.length===1?(L+W-R)/2:L+i*(W-L-R)/(labels.length-1),y=v=>T+(H-T-B)*(1-v/upper);
+ const trend = $('#trend');
+ const {width, height} = trend.getBoundingClientRect();
+ const W = Math.max(800, Math.round(width || 1500));
+ const defaultHeight = review ? 264 : 280;
+ const advice = document.body.dataset.refundView === 'advice';
+ const H = advice ? Math.round(height || defaultHeight) : defaultHeight;
+ const upper=step*4,L=review?56:64,R=16,T=24,B=40,x=i=>labels.length===1?(L+W-R)/2:L+i*(W-L-R)/(labels.length-1),y=v=>T+(H-T-B)*(1-v/upper);
  const path=arr=>{let active=false;return arr.map((v,i)=>{if(v===null){active=false;return ''}const s=`${active?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`;active=true;return s}).join(' ')};
  const areaPath=()=>{
   const segments=[];let points=[];
@@ -100,15 +106,18 @@ function renderTrend(current,previous){
   const title=escapeHTML(`${metricName()}\n${time}：${trendValue(cur[i],series.currentReasons[i])}`);
   svg+=`<rect class="trend-hit" data-trend-index="${i}" x="${left}" y="${T}" width="${Math.max(1,right-left)}" height="${H-T-B}" fill="transparent"><title>${title}</title></rect>`;
  });
- $('#trend').innerHTML=svg+'</svg><div class="trend-tooltip" id="trendTooltip" hidden></div>';
+ trend.innerHTML=svg+'</svg><div class="trend-tooltip" id="trendTooltip" hidden></div>';
  $('#trendHeading').textContent=review?`数据趋势 · ${typeName(state.type)} / ${metricName()}`:'数据趋势';
  $$('[data-trend-index]').forEach(hit=>{
   hit.onpointermove=e=>{
-   const i=Number(hit.dataset.trendIndex),tip=$('#trendTooltip'),rect=$('#trend').getBoundingClientRect();
+   const i=Number(hit.dataset.trendIndex),tip=$('#trendTooltip'),rect=trend.getBoundingClientRect();
    const shown=review&&state.metric==='amount'&&cur[i]!==null?'¥'+money(cur[i]*100):trendValue(cur[i],series.currentReasons[i]);
    const time=escapeHTML(pointTimeLabel(i)),periodPrefix=series.realtime?'':series.currentLabel+' · ';
    tip.innerHTML=review?`<b>${time}</b><div><i></i>${metricName()}<strong>${shown}</strong></div>`:`<b>${metricName()}</b><div><i></i>${periodPrefix}${time}<strong>${shown}</strong></div>`;
-   tip.hidden=false;tip.style.left=Math.min(Math.max(0,e.clientX-rect.left+15),Math.max(0,rect.width-(review?236:340)))+'px';tip.style.top=review?Math.min(Math.max(20,cur[i]===null?20:y(cur[i])+16),H-80)+'px':'15px';
+   tip.hidden=false;
+   const tipHeight = H < defaultHeight ? tip.offsetHeight : 80;
+   tip.style.left=Math.min(Math.max(0,e.clientX-rect.left+15),Math.max(0,rect.width-(review?236:340)))+'px';
+   tip.style.top=review?Math.min(Math.max(20,cur[i]===null?20:y(cur[i])+16),Math.max(0,H-tipHeight))+'px':'15px';
    if(review){const line=$('#trendHoverLine'),dot=$('#trendHoverDot');line.setAttribute('x1',x(i));line.setAttribute('x2',x(i));line.removeAttribute('hidden');dot.setAttribute('cx',x(i));dot.setAttribute('cy',cur[i]===null?y(0):y(cur[i]));dot.toggleAttribute('hidden',cur[i]===null)}
   };
   hit.onpointerleave=()=>{$('#trendTooltip').hidden=true;if(review){$('#trendHoverLine').setAttribute('hidden','');$('#trendHoverDot').setAttribute('hidden','')}};
@@ -306,13 +315,14 @@ const repositionProductReasonTooltip=event=>{if(event?.target instanceof Element
 datePicker=RefundDatePicker.mount({trigger:$('#dateTrigger'),model:M,getState:()=>state,onApply:fields=>{Object.assign(state,fields);state.productPage=1;render()}});
 render();
 
-// Recalculate only the displayed SVG when its container changes width.
+// Redraw the chart when its container changes size, without rerendering the page.
 if (typeof ResizeObserver === 'function') {
- let chartWidth = 0;
- const chartResizeObserver = new ResizeObserver(entries => {
-  const width = Math.round(entries[0].contentRect.width);
-  if (width <= 0 || width === chartWidth) return;
+ let chartWidth = 0, chartHeight = 0;
+ const chartResizeObserver = new ResizeObserver(([{contentRect}]) => {
+  const width = Math.round(contentRect.width), height = Math.round(contentRect.height);
+  if (width <= 0 || height <= 0 || (width === chartWidth && height === chartHeight)) return;
   chartWidth = width;
+  chartHeight = height;
   const period = M.getPeriod(state);
   renderTrend(queryFor(period.current.start,period.current.end),queryFor(period.previous.start,period.previous.end));
  });

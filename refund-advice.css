@@ -229,6 +229,46 @@ body[data-demo-page="analysis"][data-refund-view="advice"] .overview .overview-h
   outline-offset: 2px;
 }
 
+@media (min-width: 1600px) {
+  body[data-demo-page="analysis"][data-refund-view="advice"] #refundAnalysisPage .page-title {
+    margin-bottom: var(--dw-space-12);
+  }
+
+  body[data-demo-page="analysis"][data-refund-view="advice"] #refundAnalysisPage .filters {
+    min-height: 64px;
+    padding-block: var(--dw-space-16);
+    margin-bottom: var(--dw-space-12);
+  }
+
+  body[data-demo-page="analysis"][data-refund-view="advice"] .overview {
+    padding-block: var(--dw-space-16);
+    margin-bottom: var(--dw-space-12);
+  }
+
+  body[data-demo-page="analysis"][data-refund-view="advice"] :is(.metric-grid, .metric-content, .metric-rates) {
+    margin-top: var(--dw-space-12);
+  }
+
+  body[data-demo-page="analysis"][data-refund-view="advice"] .metric-card:not(.with-rate) { min-height: 142px; }
+  body[data-demo-page="analysis"][data-refund-view="advice"] .metric-card.with-rate { min-height: 230px; }
+
+  body[data-demo-page="analysis"][data-refund-view="advice"] .metric-cell {
+    height: 80px;
+    padding-block: var(--dw-space-4);
+    gap: var(--dw-space-2);
+  }
+
+  body[data-demo-page="analysis"][data-refund-view="advice"] .chart-head {
+    min-height: 28px;
+    margin-top: var(--dw-space-12);
+  }
+
+  body[data-demo-page="analysis"][data-refund-view="advice"] .trend {
+    height: 180px;
+    margin-top: var(--dw-space-8);
+  }
+}
+
 @container (max-width: 300px) {
   .refund-advice-metrics-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .refund-advice-metrics-three > div:last-child { grid-column: 1 / -1; }

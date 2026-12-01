@@ -34,22 +34,22 @@ function fixture(current, overrides = {}) {
   };
 }
 
-function render(series, metric = 'amount', review = false, cutoff = '2026-11-02 14:30:00') {
+function render(series, metric = 'amount', refundView = 'v0', cutoff = '2026-11-02 14:30:00', chartHeight = 0) {
   let html = '', hits = [], tip;
   const host = {
-    getBoundingClientRect: () => ({ left: 0, width: 1000 }),
+    getBoundingClientRect: () => ({ left: 0, width: 1000, height: chartHeight }),
     get innerHTML() { return html; },
     set innerHTML(value) {
       html = value;
       hits = [...value.matchAll(/<rect\b[^>]*data-trend-index="(\d+)"[^>]*>/g)].map(match => ({ dataset: { trendIndex: match[1] } }));
-      tip = { innerHTML: '', hidden: true, style: {} };
+      tip = { innerHTML: '', hidden: true, style: {}, offsetHeight: 83 };
     }
   };
   const heading = {textContent:''};
   const floating = () => ({attrs:{hidden:''},setAttribute(k,v){this.attrs[k]=String(v)},removeAttribute(k){delete this.attrs[k]},toggleAttribute(k,on){if(on)this.attrs[k]='';else delete this.attrs[k]}});
   const hoverLine=floating(),hoverDot=floating();
   const context = vm.createContext({
-    document:{body:{dataset:{refundView:review?'review':'v0'}}},
+    document:{body:{dataset:{refundView}}},
     state: { metric, type: 'all' },
     data: {cutoff},
     M: { REFUND_TYPE_LABELS: require('../refund-model.js').REFUND_TYPE_LABELS, buildTrend: () => series },
@@ -71,6 +71,7 @@ function render(series, metric = 'amount', review = false, cutoff = '2026-11-02 
   return {
     svg: html.match(/<svg\b[\s\S]*?<\/svg>/)[0],
     heading,hoverLine,hoverDot,
+    get tooltipTop() { return tip.style.top; },
     hover(index) {
       assert(hits[index], 'Hover target must exist at index ' + index);
       hits[index].onpointermove({ clientX: 150 });
@@ -182,7 +183,7 @@ test('realtime tooltips show only the hour and future hours stay empty', () => {
   assert(cutoff, 'A vertical cutoff marker must remain');
   const lastDrawnX = Math.max(...[...attribute(tags(view.svg, 'path')[0], 'd').matchAll(/[ML]([\d.]+),/g)].map(match => Number(match[1])));
   assert(lastDrawnX <= Number(attribute(cutoff, 'x1')) + 0.1, 'Future hours must not extend the line past the cutoff');
-  for (const version of [view, render(realtime, 'count', true)]) {
+  for (const version of [view, render(realtime, 'count', 'review')]) {
     assert.doesNotMatch(version.svg, /2026-11-02/);
     assert.match(version.svg, /<title>退款订单数\n14:00：15单<\/title>/);
     assert.match(version.hover(14), /14:00.*15单/);
@@ -194,7 +195,7 @@ test('realtime tooltips show only the hour and future hours stay empty', () => {
 });
 
 test('review adds current-period area and context without adding a second data series', () => {
-  const view=render(fixture([10,20,15]),'amount',true);
+  const view=render(fixture([10,20,15]),'amount','review');
   noPrevious(view,1);
   assert.equal(tags(view.svg,'path').length,2);
   assert.match(view.svg,/class="trend-area"/);
@@ -203,27 +204,43 @@ test('review adds current-period area and context without adding a second data s
   assert.equal(view.hoverLine.attrs.x1,view.hoverLine.attrs.x2);
   assert.equal('hidden' in view.hoverLine.attrs,false);
   assert.equal('hidden' in view.hoverDot.attrs,false);
-  assert.equal(view.svg,render({...fixture([10,20,15]),previous:[null,null,null]},'amount',true).svg);
+  assert.equal(view.svg,render({...fixture([10,20,15]),previous:[null,null,null]},'amount','review').svg);
   view.leave(1);assert.equal('hidden' in view.hoverLine.attrs,true);
 });
 
 test('review area closes each available segment and leaves missing samples empty', () => {
-  const view=render(fixture([1,2,null,3,4]),'count',true);
+  const view=render(fixture([1,2,null,3,4]),'count','review');
   noPrevious(view,1);
   const area=attribute(tags(view.svg,'path').find(tag=>attribute(tag,'class')==='trend-area'),'d');
   assert.equal((area.match(/M/g)||[]).length,2);
   assert.equal((area.match(/Z/g)||[]).length,2);
   view.hover(2);assert.equal('hidden' in view.hoverDot.attrs,true);
-  const single=render(fixture([null,5,null]),'count',true);
+  const single=render(fixture([null,5,null]),'count','review');
   assert.equal(attribute(tags(single.svg,'path').find(tag=>attribute(tag,'class')==='trend-area'),'d'),'');
-  const zero=render(fixture([0,0]),'amountRate',true);noPrevious(zero);assert.match(zero.hover(0),/0\.00%/);
-  const missing=render(fixture([null,null]),'rate',true);noPrevious(missing);
+  const zero=render(fixture([0,0]),'amountRate','review');noPrevious(zero);assert.match(zero.hover(0),/0\.00%/);
+  const missing=render(fixture([null,null]),'rate','review');noPrevious(missing);
   assert.equal(attribute(tags(missing.svg,'path').find(tag=>attribute(tag,'class')==='trend-area'),'d'),'');
+});
+
+test('advice chart uses the resized canvas for tick, hit and pointer positions', () => {
+  const series = fixture([10, 20, 15]);
+  const view = render(series, 'amount', 'advice', undefined, 180);
+  assert.match(view.svg, /viewBox="0 0 1000 180"/);
+  assert.match(view.svg, /y="172"[^>]*>10-02<\/text>/);
+  const hit = tags(view.svg, 'rect').find(tag => attribute(tag, 'data-trend-index') === '1');
+  assert.equal(attribute(hit, 'height'), '116');
+  assert.match(view.hover(1), /¥20\.00/);
+  assert.equal(Number(view.hoverDot.attrs.cy), 140 - 116 * 20 / 400);
+  assert.equal(view.tooltipTop, '97px');
+  view.leave(1);
+  assert.equal('hidden' in view.hoverLine.attrs, true);
+  assert.match(render(series, 'amount', 'advice', undefined, 264).svg, /viewBox="0 0 1000 264"/);
+  assert.match(render(series, 'amount', 'review', undefined, 180).svg, /viewBox="0 0 1000 264"/);
 });
 
 test('review realtime shading stops at the last available hour', () => {
   const cur=Array.from({length:24},(_,i)=>i<=14?i+1:null);
-  const view=render(fixture(cur,{realtime:true}),'count',true);
+  const view=render(fixture(cur,{realtime:true}),'count','review');
   const cutoff=tags(view.svg,'line').find(tag=>attribute(tag,'class')==='trend-cutoff');
   const area=attribute(tags(view.svg,'path').find(tag=>attribute(tag,'class')==='trend-area'),'d');
   const largestX=Math.max(...[...area.matchAll(/[ML]([\d.]+),/g)].map(match=>Number(match[1])));
@@ -233,12 +250,12 @@ test('review realtime shading stops at the last available hour', () => {
 
 test('realtime marker rounds down to the latest hour, including at day end', () => {
   const cur=Array.from({length:24},(_,i)=>i<=8?i+1:null);
-  const view=render(fixture(cur,{realtime:true}),'count',true,'2026-11-10 08:17:00');
+  const view=render(fixture(cur,{realtime:true}),'count','review','2026-11-10 08:17:00');
   assert.match(view.svg,/更新至 08:00/);
   assert.doesNotMatch(view.svg,/更新至 08:17/);
   const markerAtEight=tags(view.svg,'line').find(tag=>attribute(tag,'class')==='trend-cutoff');
   assert.equal(Number(attribute(markerAtEight,'x1')),56+8*(984-56)/23);
-  const late=render(fixture(cur,{realtime:true}),'count',true,'2026-11-10 23:59:00');
+  const late=render(fixture(cur,{realtime:true}),'count','review','2026-11-10 23:59:00');
   const marker=tags(late.svg,'line').find(tag=>attribute(tag,'class')==='trend-cutoff');
   assert.equal(Number(attribute(marker,'x1')),984);
   assert.match(late.svg,/text-anchor="end"[^>]*>更新至 23:00/);
