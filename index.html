@@ -9,14 +9,14 @@
   <link rel="stylesheet" href="design-system.css?v=refund-help-tables-1">
   <link rel="stylesheet" href="design-controls.css?v=trend-controls-removal-1">
   <link rel="stylesheet" href="after-sales.css?v=20261105-ai-experience-4">
-  <link rel="stylesheet" href="refund-ai.css?v=20261105-ai-experience-4">
+  <link rel="stylesheet" href="refund-ai.css?v=refund-diagnosis-detail-1">
   <link rel="stylesheet" href="demo-router.css?v=20261105-ai-experience-4">
   <link rel="stylesheet" href="return-center.css?v=20261105-return-replica-3">
   <link rel="stylesheet" href="return-center-shell.css?v=spring-protocol-1">
   <link rel="stylesheet" href="return-center-variants.css?v=20261105-entry-options-2">
   <link rel="stylesheet" href="assistant-replica.css?v=20261109-card-heading-1">
   <link rel="stylesheet" href="refund-review.css?v=refund-advice-1">
-  <link rel="stylesheet" href="refund-advice.css?v=refund-ai-diagnosis-1">
+  <link rel="stylesheet" href="refund-advice.css?v=refund-diagnosis-detail-1">
   <link rel="stylesheet" href="refund-view.css?v=20261109-review-1">
   <link rel="stylesheet" href="home-page.css?v=home-dashboard-3">
   <link rel="stylesheet" href="home-metrics.css?v=home-dashboard-2">
@@ -192,19 +192,19 @@
             <div class="refund-insight-heading"><span class="refund-advice-tag">优先级一</span><h4>排查 3 款羽绒服的退款原因</h4></div>
             <p>3 款商品退款金额合计 <b>¥15.60 万</b></p>
             <p>逐款核对同批支付订单的退款率，再按规格拆解退款原因。</p>
-            <button type="button" class="refund-insight-link" data-refund-insight aria-haspopup="dialog" aria-controls="refundInsightProducts">查看涉及商品 <span aria-hidden="true">→</span></button>
+            <button type="button" class="refund-insight-link" data-refund-insight="refundInsightProducts" aria-haspopup="dialog" aria-controls="refundAiDrawer">深度分析 <span aria-hidden="true">→</span></button>
           </article>
           <article class="refund-insight-card">
             <div class="refund-insight-heading"><span class="refund-advice-tag">优先级二</span><h4>排查履约取消集中在哪</h4></div>
             <p>因履约或交付问题，支付后取消 <b>1,180 单</b>，环比 <b>+18.0%</b></p>
             <p>先核对这些订单是否退款，再按发货仓、商品和原因定位增量。</p>
-            <button type="button" class="refund-insight-link" data-refund-insight aria-haspopup="dialog" aria-controls="refundInsightCancellations">查看排查思路 <span aria-hidden="true">→</span></button>
+            <button type="button" class="refund-insight-link" data-refund-insight="refundInsightCancellations" aria-haspopup="dialog" aria-controls="refundAiDrawer">深度分析 <span aria-hidden="true">→</span></button>
           </article>
           <article class="refund-insight-card">
             <div class="refund-insight-heading"><span class="refund-advice-tag">优先级三</span><h4>排查同系列跑鞋退款增长</h4></div>
             <p>同系列 4 款跑鞋的退款单量均<b>超过上期的 2 倍</b></p>
             <p>先核对两期支付单量和退款率，再查是否集中在特定尺码。</p>
-            <button type="button" class="refund-insight-link" data-refund-insight aria-haspopup="dialog" aria-controls="refundInsightShoes">查看系列明细 <span aria-hidden="true">→</span></button>
+            <button type="button" class="refund-insight-link" data-refund-insight="refundInsightShoes" aria-haspopup="dialog" aria-controls="refundAiDrawer">深度分析 <span aria-hidden="true">→</span></button>
           </article>
         </div>
       </section>
@@ -515,75 +515,88 @@
       </section>
     </div>
   </dialog>
-  <dialog class="refund-insight-dialog" id="refundInsightProducts" aria-labelledby="refundInsightProductsTitle">
-    <header class="refund-insight-dialog-head">
-      <h2 id="refundInsightProductsTitle">3 款羽绒服退款排查</h2>
-      <form method="dialog"><button type="submit" class="close" aria-label="关闭商品明细" autofocus>×</button></form>
-    </header>
-    <p class="refund-insight-scope">全店示例 · 11.01–11.30 · 按退款成功时间</p>
-    <table class="refund-insight-table">
-      <thead><tr><th scope="col">示例商品</th><th scope="col">退款金额</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">羽绒面包服 A</th><td>¥92,400</td></tr>
-        <tr><th scope="row">加厚羽绒服 B</th><td>¥37,800</td></tr>
-        <tr><th scope="row">连帽羽绒服 C</th><td>¥25,800</td></tr>
-      </tbody>
-      <tfoot><tr><th scope="row">合计</th><td>¥156,000</td></tr></tfoot>
-    </table>
-    <h3>下一步</h3>
-    <p>先补齐每款商品同批支付订单的单量和退款率，再按 SKU 拆退款原因。尺码反馈集中在哪个规格，就核对对应尺码指引。若集中在实物与描述不符，核对详情页标注。</p>
-  </dialog>
-  <dialog class="refund-insight-dialog" id="refundInsightCancellations" aria-labelledby="refundInsightCancellationsTitle">
-    <header class="refund-insight-dialog-head">
-      <h2 id="refundInsightCancellationsTitle">履约取消排查</h2>
-      <form method="dialog"><button type="submit" class="close" aria-label="关闭排查思路" autofocus>×</button></form>
-    </header>
-    <p class="refund-insight-scope">全店示例 · 履约或交付问题 · 按取消时间</p>
-    <table class="refund-insight-table">
-      <thead><tr><th scope="col">统计周期</th><th scope="col">支付后取消订单数</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">本期 11.01–11.30</th><td>1,180 单</td></tr>
-        <tr><th scope="row">上期 10.02–10.31</th><td>1,000 单</td></tr>
-      </tbody>
-      <tfoot><tr><th scope="row">环比</th><td>+18.0%</td></tr></tfoot>
-    </table>
-    <h3>下一步</h3>
-    <p>先关联退款记录，确认涉及退款的订单。再按发货仓、商品和取消原因拆分，定位新增取消集中在哪。若集中缺货就核对库存，若集中超时就检查发货承诺。</p>
-  </dialog>
-  <dialog class="refund-insight-dialog" id="refundInsightShoes" aria-labelledby="refundInsightShoesTitle">
-    <header class="refund-insight-dialog-head">
-      <h2 id="refundInsightShoesTitle">跑鞋系列退款排查</h2>
-      <form method="dialog"><button type="submit" class="close" aria-label="关闭系列明细" autofocus>×</button></form>
-    </header>
-    <p class="refund-insight-scope">全店示例 · 退款订单数 · 按退款成功时间</p>
-    <table class="refund-insight-table">
-      <thead><tr><th scope="col">示例商品</th><th scope="col">本期<br>11.01–11.30</th><th scope="col">上期<br>10.02–10.31</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">跑鞋 A</th><td>64 单</td><td>30 单</td></tr>
-        <tr><th scope="row">跑鞋 B</th><td>59 单</td><td>28 单</td></tr>
-        <tr><th scope="row">跑鞋 C</th><td>47 单</td><td>22 单</td></tr>
-        <tr><th scope="row">跑鞋 D</th><td>43 单</td><td>20 单</td></tr>
-      </tbody>
-    </table>
-    <h3>下一步</h3>
-    <p>补看每款的两期支付订单数和退款率，再按尺码拆开看退款原因。若多款均集中反馈偏大或偏小，再统一调整系列尺码指引。</p>
-  </dialog>
+  <template id="refundInsightProducts" data-title="羽绒服退款深度分析" data-period="2026-11-01 — 2026-11-30" data-prompt="请深度分析 11 月这 3 款羽绒服的退款，告诉我先查哪款、该怎么优化。" data-follow-up="可以先从羽绒面包服 A 入手，导出各 SKU 的同批支付订单数、退款订单数和二级退款原因，按退款金额排序，重点核对占比高且样本足够的规格。">
+    <article class="rai-report rai-short-report rai-diagnosis-report">
+      <h3>优先级一 · 3 款羽绒服的退款原因</h3>
+      <p>3 款商品退款合计 <strong>¥156,000</strong>。羽绒面包服 A 占其中约 <strong>59.2%</strong>，建议先查这一款。</p>
+      <p class="rai-table-note">全店示例 · 按退款成功时间</p>
+      <div class="rai-table-scroll"><table class="rai-table rai-diagnosis-table" aria-label="羽绒服退款金额">
+        <thead><tr><th scope="col">示例商品</th><th scope="col">退款金额</th></tr></thead>
+        <tbody>
+          <tr><td>羽绒面包服 A</td><td>¥92,400</td></tr>
+          <tr><td>加厚羽绒服 B</td><td>¥37,800</td></tr>
+          <tr><td>连帽羽绒服 C</td><td>¥25,800</td></tr>
+        </tbody>
+        <tfoot><tr><td>合计</td><td><b>¥156,000</b></td></tr></tfoot>
+      </table></div>
+      <h3>怎么查、怎么改</h3>
+      <ol class="rai-diagnosis-steps">
+        <li><strong>找出退款集中的规格。</strong>补齐同批支付单量和退款率，按 SKU 拆退款金额、退款单量和二级退款原因。</li>
+        <li><strong>按原因修改。</strong>如果集中在尺码，补充实测胸围、肩宽和试穿建议。如果集中在描述不符或商品瑕疵，分别核对详情页标注或对应 SKU 的出货批次。</li>
+        <li><strong>看调整后是否改善。</strong>用同一支付口径和退款观察期比较调整前后的 SKU 退款率和对应原因的退款单量。</li>
+      </ol>
+      <p class="rai-table-note">当前示例有退款金额，判断退款率和主因还需补齐支付单量与退款原因。</p>
+    </article>
+  </template>
+  <template id="refundInsightCancellations" data-title="履约取消深度分析" data-period="2026-11-01 — 2026-11-30" data-prompt="请深度分析 11 月因履约或交付问题增加的支付后取消，给我排查步骤。" data-follow-up="先按子订单号关联成功退款记录，然后汇总各发货仓和商品的本期、上期取消单量。优先核查净增单量最大的分组，再区分缺货与发货超时。">
+    <article class="rai-report rai-short-report rai-diagnosis-report">
+      <h3>优先级二 · 履约取消集中在哪</h3>
+      <p>履约或交付问题导致的支付后取消从 <strong>1,000 单</strong>增至 <strong>1,180 单</strong>，多了 <strong>180 单</strong>。</p>
+      <p class="rai-table-note">全店示例 · 履约或交付问题 · 按取消时间</p>
+      <div class="rai-table-scroll"><table class="rai-table rai-diagnosis-table" aria-label="履约取消周期对比">
+        <thead><tr><th scope="col">统计周期</th><th scope="col">支付后取消订单数</th></tr></thead>
+        <tbody>
+          <tr><td>本期 11.01–11.30</td><td>1,180 单</td></tr>
+          <tr><td>上期 10.02–10.31</td><td>1,000 单</td></tr>
+        </tbody>
+        <tfoot><tr><td>环比</td><td><b>+18.0%</b></td></tr></tfoot>
+      </table></div>
+      <h3>怎么查、怎么改</h3>
+      <ol class="rai-diagnosis-steps">
+        <li><strong>先确认退款影响。</strong>关联成功退款记录，确认这批取消中涉及退款的订单和金额，再补齐两期支付单量，判断履约取消率是否也上升。</li>
+        <li><strong>定位新增订单。</strong>按发货仓、商品和取消原因拆解净增单量。再区分现货、预售，以及取消时是否已向买家发货。</li>
+        <li><strong>处理最集中的原因。</strong>缺货集中时校准可售库存。发货超时集中时优先处理临期订单，并核对仓库实际时效和承诺发货时间。</li>
+      </ol>
+    </article>
+  </template>
+  <template id="refundInsightShoes" data-title="跑鞋系列深度分析" data-period="2026-11-01 — 2026-11-30" data-prompt="请深度分析这 4 款同系列跑鞋的退款增长，看看先查哪些款式和尺码。" data-follow-up="优先补查跑鞋 A、B 的两期支付单量和各尺码退款率。核对偏大、偏小相关退款原因和售后反馈，再判断应该调整哪个规格的尺码推荐。">
+    <article class="rai-report rai-short-report rai-diagnosis-report">
+      <h3>优先级三 · 同系列跑鞋退款增长</h3>
+      <p>按款式合计，4 款跑鞋的退款单量从 <strong>100 单</strong>增至 <strong>213 单</strong>。跑鞋 A、B 合计多了 <strong>65 单</strong>，优先核查这两款。</p>
+      <p class="rai-table-note">全店示例 · 退款订单数 · 按退款成功时间</p>
+      <div class="rai-table-scroll"><table class="rai-table rai-diagnosis-table" aria-label="跑鞋系列两期退款订单数">
+        <thead><tr><th scope="col">示例商品</th><th scope="col">本期<br>11.01–11.30</th><th scope="col">上期<br>10.02–10.31</th></tr></thead>
+        <tbody>
+          <tr><td>跑鞋 A</td><td>64 单</td><td>30 单</td></tr>
+          <tr><td>跑鞋 B</td><td>59 单</td><td>28 单</td></tr>
+          <tr><td>跑鞋 C</td><td>47 单</td><td>22 单</td></tr>
+          <tr><td>跑鞋 D</td><td>43 单</td><td>20 单</td></tr>
+        </tbody>
+      </table></div>
+      <h3>怎么查、怎么改</h3>
+      <ol class="rai-diagnosis-steps">
+        <li><strong>先看退款率。</strong>按款式和尺码补齐两期同批支付订单数、退款率，确认增量是否集中在特定尺码。</li>
+        <li><strong>再核对买家反馈。</strong>结合退款原因和买家反馈，确认是否有多款在同一尺码段集中出现偏大、偏小或楦型不合适。</li>
+        <li><strong>针对核实的尺码更新推荐。</strong>补充脚长换算和试穿建议，复查相关尺码的退款率及尺码类退款占比。</li>
+      </ol>
+    </article>
+  </template>
   <div class="toast" id="toast" role="status"></div>
   <script src="refund-model.js?v=product-search-match-1"></script>
   <script src="metric-definitions.js?v=core-tooltip-copy-2"></script>
   <script src="date-picker.js?v=20261110-date-presets-1"></script>
   <script src="refund-export.js?v=20261112-refund-stages-1"></script>
-  <script src="app.js?v=refund-ai-diagnosis-1"></script>
+  <script src="app.js?v=refund-diagnosis-detail-1"></script>
   <script src="refund-view.js?v=refund-advice-ai-1"></script>
   <script src="return-center-variants.js?v=20261110-date-presets-1"></script>
   <script src="return-center.js?v=20261105-entry-options-2"></script>
   <script src="assistant-replica.js?v=20261109-card-heading-1"></script>
   <script src="after-sales.js?v=20261106-assistant-replica-3"></script>
-  <script src="refund-ai.js?v=20261105-ai-experience-4"></script>
+  <script src="refund-ai.js?v=refund-diagnosis-detail-1"></script>
   <script src="home-lower.js?v=home-dashboard-1"></script>
   <script src="home-page.js?v=home-dashboard-3"></script>
   <script src="home-metrics.js?v=home-dashboard-2"></script>
   <script src="protocol-manager.js?v=spring-protocol-11"></script>
-  <script src="demo-router.js?v=refund-ai-diagnosis-1"></script>
+  <script src="demo-router.js?v=refund-diagnosis-detail-1"></script>
 </body>
 </html>

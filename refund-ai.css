@@ -95,6 +95,14 @@ dialog.refund-ai-drawer::backdrop { background: rgb(20 21 26 / 48%); }
 .refund-ai-drawer .rai-short-report > h3:first-child { margin-top: 0; }
 .refund-ai-drawer .rai-short-report > p + p { margin-top: 12px; }
 .refund-ai-drawer .rai-short-report > .rai-view { margin-top: 20px; }
+.refund-ai-drawer .rai-diagnosis-report .rai-table-scroll { margin-top: var(--dw-space-8); }
+.refund-ai-drawer .rai-diagnosis-table { min-width: 0; table-layout: auto; }
+.refund-ai-drawer .rai-diagnosis-steps {
+  margin: 0;
+  padding-inline-start: var(--dw-space-20);
+  line-height: 26px;
+}
+.refund-ai-drawer .rai-diagnosis-steps li + li { margin-top: var(--dw-space-8); }
 .refund-ai-drawer .rai-composer-area { position: relative; flex: none; padding: 12px 36px 16px; background: linear-gradient(180deg, rgb(246 251 254 / 45%) 0%, rgb(246 251 254 / 95%) 40%, #f7fbfd 100%); }
 .refund-ai-drawer .rai-composer-inner { width: 100%; max-width: 1100px; margin: 0 auto; }
 .refund-ai-drawer .rai-skills { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 0 10px; overflow-x: auto; scrollbar-width: thin; }

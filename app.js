@@ -340,6 +340,6 @@ window.RefundAnalysisDemo = {
   $('#productSearch').value='';
   render();
  },
- suspend(){datePicker?.close();hideMetricTooltip();hideProductReasonTooltip();if($('#help').open)$('#help').close();$$('.refund-insight-dialog[open]').forEach(dialog=>dialog.close())},
+ suspend(){datePicker?.close();hideMetricTooltip();hideProductReasonTooltip();if($('#help').open)$('#help').close()},
  resume(){render()}
 };

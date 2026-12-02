@@ -163,6 +163,8 @@
       return `<div class="rai-welcome"><span class="rai-welcome-ai">Ai</span><h3>你好，我是得参谋</h3><p>帮你了解店铺退款表现，从数据中找到值得关注的问题。</p><div><button type="button" data-prompt="近7日退款分析">近7日退款分析 <span>→</span></button><button type="button" data-prompt="查看主要退款原因">查看主要退款原因 <span>→</span></button><button type="button" data-prompt="查看重点退款商品">查看重点退款商品 <span>→</span></button></div></div>`;
     }
     function answerMarkup(message) {
+      if (message.kind === 'diagnosis') return message.template.innerHTML;
+      if (message.kind === 'diagnosis-follow-up') return `<article class="rai-report rai-short-report"><h3>继续排查</h3><p>${escape(message.text)}</p></article>`;
       if (message.kind === 'report') return reportMarkup(report);
       if (message.kind === 'reasons') return `<article class="rai-report rai-short-report"><p>以下为近7日全店支付订单的主要退款原因，统计范围为 ${escape(report.period.current.start)} 至 ${escape(report.period.current.end)}，退款观察期为各订单支付后30天。</p>${reasonsMarkup(report)}<button type="button" class="btn rai-view" data-rai-view>查看完整退款分析 →</button></article>`;
       if (message.kind === 'products') return `<article class="rai-report rai-short-report"><p>以下商品按近7日支付订单的成功退款金额排序，统计范围为 ${escape(report.period.current.start)} 至 ${escape(report.period.current.end)}。</p>${productsMarkup(report)}<button type="button" class="btn rai-view" data-rai-view>查看完整退款分析 →</button></article>`;
@@ -171,7 +173,8 @@
     }
     function renderThread(scrollToEnd = false) {
       const session = currentSession();
-      thread.innerHTML = session.messages.length ? `<p class="rai-conversation-time">${escape(report.period.current.start)} — ${escape(report.period.current.end)} · 示例会话</p>` + session.messages.map(message => message.role === 'user' ? `<div class="rai-user-message"><div>${escape(message.text)}</div></div>` : `<div class="rai-assistant-message"><div class="rai-complete-status">${spark}<span>已完成分析，请查看结果</span><span aria-hidden="true">›</span></div>${answerMarkup(message)}</div>`).join('') : welcomeMarkup();
+      const dates = session.diagnosis?.dataset.period || report.period.current.start + ' — ' + report.period.current.end;
+      thread.innerHTML = session.messages.length ? `<p class="rai-conversation-time">${escape(dates)} · 示例会话</p>` + session.messages.map(message => message.role === 'user' ? `<div class="rai-user-message"><div>${escape(message.text)}</div></div>` : `<div class="rai-assistant-message"><div class="rai-complete-status">${spark}<span>已完成分析，请查看结果</span><span aria-hidden="true">›</span></div>${answerMarkup(message)}</div>`).join('') : welcomeMarkup();
       if (scrollToEnd) body.scrollTop = body.scrollHeight;
       else body.scrollTop = 0;
     }
@@ -185,8 +188,11 @@
       if (!text) return;
       const session = currentSession();
       if (!session.messages.length) session.title = text.length > 16 ? text.slice(0, 16) + '…' : text;
-      let kind = /口径|怎么算|计算|分母|观察期/.test(text) ? 'definition' : /原因/.test(text) ? 'reasons' : /商品|规格|SKU/i.test(text) ? 'products' : /退款|分析|概况|近7|近七/.test(text) ? 'report' : 'help';
-      session.messages.push({role: 'user', text}, {role: 'assistant', kind});
+      const kind = /口径|怎么算|计算|分母|观察期/.test(text) ? 'definition' : /原因/.test(text) ? 'reasons' : /商品|规格|SKU/i.test(text) ? 'products' : /退款|分析|概况|近7|近七/.test(text) ? 'report' : 'help';
+      const reply = session.diagnosis
+        ? {role: 'assistant', kind: 'diagnosis-follow-up', text: session.diagnosis.dataset.followUp}
+        : {role: 'assistant', kind};
+      session.messages.push({role: 'user', text}, reply);
       input.value = '';
       updateInput();
       renderHistory();
@@ -226,8 +232,10 @@
       }
       const skill = event.target.closest('[data-rai-skill]');
       if (skill) {
-        if (skill.dataset.raiSkill === '退款分析') sendQuestion('近7日退款分析');
-        else {
+        if (skill.dataset.raiSkill === '退款分析') {
+          if (currentSession().diagnosis) activeId = 'refund-overview';
+          sendQuestion('近7日退款分析');
+        } else {
           clearTimeout(noticeTimer);
           notice.textContent = skill.dataset.raiSkill + '功能暂未在本次演示中开放';
           notice.hidden = false;
@@ -236,7 +244,7 @@
       }
     });
 
-    function open({sourceLabel = '售后', opener: sourceButton} = {}) {
+    function open({sourceLabel = '售后', opener: sourceButton, diagnosis} = {}) {
       if (dialog.open) return;
       opener = sourceButton || document.activeElement;
       restoreFocus = true;
@@ -250,7 +258,18 @@
           {id: 'refund-definition', title: '退款指标口径', messages: [{role: 'user', text: '退款率是怎么算的？'}, {role: 'assistant', kind: 'definition'}]}
         ];
       }
-      activeId = 'refund-overview';
+      if (diagnosis && !sessions.some(session => session.id === diagnosis.id)) {
+        sessions.unshift({
+          id: diagnosis.id,
+          title: diagnosis.dataset.title,
+          diagnosis,
+          messages: [
+            {role: 'user', text: diagnosis.dataset.prompt},
+            {role: 'assistant', kind: 'diagnosis', template: diagnosis}
+          ]
+        });
+      }
+      activeId = diagnosis?.id || 'refund-overview';
       renderHistory();
       renderThread();
       input.value = ''; updateInput();

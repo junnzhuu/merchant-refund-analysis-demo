@@ -39,8 +39,10 @@
   const aiSummary = document.getElementById('refundAiSummary');
   aiSummary.querySelector('.refund-ai-summary-copy').innerHTML = window.RefundAiDemo.summaryMarkup(window.RefundAiDemo.createReport(window.RefundModel, bridge.getData()));
   function openRefundAnalysis(event) {
+    const opener = event.currentTarget;
+    const diagnosis = opener.dataset.refundInsight ? document.getElementById(opener.dataset.refundInsight) : null;
     bridge.suspend();
-    ai.open({sourceLabel: LABELS.analysis, opener: event.currentTarget});
+    ai.open({sourceLabel: diagnosis ? 'AI退款诊断' : LABELS.analysis, opener, diagnosis});
   }
   aiSummary.addEventListener('click', openRefundAnalysis);
   document.getElementById('refundAiAnalyze').addEventListener('click', openRefundAnalysis);
@@ -150,10 +152,7 @@
     button.addEventListener('click', () => toast(button.dataset.adviceMessage || button.dataset.adviceAction + '为演示入口'));
   });
   document.querySelectorAll('[data-refund-insight]').forEach(button => {
-    button.addEventListener('click', () => {
-      bridge.suspend();
-      document.getElementById(button.getAttribute('aria-controls')).showModal();
-    });
+    button.addEventListener('click', openRefundAnalysis);
   });
   returnTopbar.querySelectorAll('button').forEach(button => button.addEventListener('click', () => toast(button.textContent.trim() + '为演示入口')));
   returnFloats.querySelector('[data-return-ai]').addEventListener('click', event => ai.open({sourceLabel: LABELS[currentPage] || '退货中心', opener: event.currentTarget}));
