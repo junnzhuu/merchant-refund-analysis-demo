@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="return-center-variants.css?v=20261105-entry-options-2">
   <link rel="stylesheet" href="assistant-replica.css?v=20261109-card-heading-1">
   <link rel="stylesheet" href="refund-review.css?v=refund-split-1">
-  <link rel="stylesheet" href="refund-advice.css?v=refund-split-2">
+  <link rel="stylesheet" href="refund-advice.css?v=refund-split-3">
   <link rel="stylesheet" href="refund-view.css?v=20261109-review-1">
   <link rel="stylesheet" href="home-page.css?v=home-dashboard-3">
   <link rel="stylesheet" href="home-metrics.css?v=home-dashboard-2">
@@ -132,93 +132,94 @@
     <div id="refundSplitLayout" class="refund-split-layout" hidden>
       <section id="refundSplitTrend" class="panel" aria-labelledby="trendHeading"></section>
     </div>
-    <section class="panel refund-advice" id="refundOptimization" aria-labelledby="refundOptimizationTitle" hidden>
-      <header class="refund-advice-heading">
-        <h2 id="refundOptimizationTitle">退款优化</h2>
-        <span>示例数据</span>
-      </header>
-      <h3 class="refund-split-only refund-task-title">可执行动作</h3>
-      <div class="refund-advice-grid">
-        <article class="refund-advice-card refund-advice-retention">
-          <header class="refund-advice-card-heading">
-            <h3>设置退款挽留</h3>
-          </header>
-          <div class="refund-advice-retention-copy">
-            <p>近30天，店铺内有 <b>5,240</b> 笔订单因降价、瑕疵等原因导致用户退货，<span class="refund-advice-retention-loss">累计损失GMV <b>1738223 元</b>。</span></p>
-            <p>设置退款挽留后，系统会根据您设置的挽留金额自动执行挽留策略，有效避免此类订单流失。</p>
-            <p>同类目商家设置后平均退款率下降<strong>10%</strong></p>
-          </div>
-          <p class="refund-split-only refund-task-fact">近 30 天，因降价、瑕疵等原因退货 <b>5,240 笔</b>，损失 GMV <b>¥1,738,223</b>。设置挽留金额后，系统自动向符合条件的买家提供挽留方案，帮助减少退货和成交损失。</p>
-          <div class="refund-advice-actions">
-            <button type="button" class="refund-advice-action refund-advice-action-primary" data-advice-action="立即设置" data-advice-message="在商家后台打开「售后 → 退款挽留」，点击「新增规则」。">立即设置</button>
-          </div>
-        </article>
-        <article class="refund-advice-card refund-advice-logistics">
-          <header class="refund-advice-card-heading"><h3>处理物流异常</h3></header>
-          <dl class="refund-advice-metrics">
-            <div><dt>待处理物流异常订单</dt><dd>1 <small>笔</small></dd></div>
-            <div>
-              <dt>预计最高可避免退款金额 <button type="button" class="metric-definition" data-definition="advice|logisticsRefundLimit" aria-label="预计最高可避免退款金额说明" aria-describedby="metricTooltip"></button></dt>
-              <dd><strong>¥299.00</strong></dd>
+    <div class="panel refund-advice" id="refundOptimization" hidden>
+      <section aria-labelledby="refundOptimizationTitle">
+        <header class="refund-advice-heading">
+          <h2 id="refundOptimizationTitle"><span class="refund-advice-default-title">退款优化</span><span class="refund-split-only">退款优化待办</span></h2>
+          <span>示例数据</span>
+        </header>
+        <div class="refund-advice-grid">
+          <article class="refund-advice-card refund-advice-retention">
+            <header class="refund-advice-card-heading">
+              <h3>设置退款挽留</h3>
+            </header>
+            <div class="refund-advice-retention-copy">
+              <p>近30天，店铺内有 <b>5,240</b> 笔订单因降价、瑕疵等原因导致用户退货，<span class="refund-advice-retention-loss">累计损失GMV <b>1738223 元</b>。</span></p>
+              <p>设置退款挽留后，系统会根据您设置的挽留金额自动执行挽留策略，有效避免此类订单流失。</p>
+              <p>同类目商家设置后平均退款率下降<strong>10%</strong></p>
             </div>
-          </dl>
-          <p class="refund-split-only refund-task-fact">当前有 <b>1 笔</b>物流异常订单待处理。及时核查并跟进配送，可减少买家因未收到货而申请退款，预计最多可避免退款 <b>¥299.00</b> <button type="button" class="metric-definition" data-definition="advice|logisticsRefundLimit" aria-label="预计最高可避免退款金额说明" aria-describedby="metricTooltip"></button></p>
-          <div class="refund-advice-actions">
-            <button type="button" class="refund-advice-action refund-advice-action-primary" data-advice-action="物流核查" data-advice-message="可在售后小助手查看待处理的物流异常订单。">物流核查</button>
-          </div>
-        </article>
-        <article class="refund-advice-card">
-          <header class="refund-advice-card-heading">
-            <span class="refund-advice-tag">高退原因</span><h3>交付时效改进</h3>
-          </header>
-          <div class="refund-advice-product">
-            <div>
-              <p class="refund-advice-insight"><b>发货慢</b>相关退款订单占全店 <b>2.38%</b>，位列店铺退款原因 <b>TOP2</b>。</p>
-              <p class="refund-advice-impact">优化后日均退款金额最高可减少 <strong>¥14.14</strong></p>
+            <p class="refund-split-only refund-task-fact">近 30 天，因降价、瑕疵等原因退货 <b>5,240 笔</b>，损失 GMV <b>¥1,738,223</b>。设置挽留金额后，系统自动向符合条件的买家提供挽留方案，帮助减少退货和成交损失。</p>
+            <div class="refund-advice-actions">
+              <button type="button" class="refund-advice-action refund-advice-action-primary" data-advice-action="立即设置" data-advice-message="在商家后台打开「售后 → 退款挽留」，点击「新增规则」。">立即设置</button>
             </div>
-            <img src="assets/home/product-2.jpg" width="64" height="72" alt="示例商品" loading="lazy">
-          </div>
-          <p class="refund-split-only refund-task-fact">发货慢位列店铺退款原因 <b>TOP2</b>。优先发出临近超时的订单，减少因等待发货导致的退款，预计每天最多少退 <b>¥14.14</b>。</p>
-          <div class="refund-advice-actions">
-            <div class="refund-advice-action-group">
-              <button type="button" class="refund-advice-action" data-advice-action="订单管理">订单管理</button>
-              <button type="button" class="metric-definition refund-advice-help" data-definition="advice|orderManagement" aria-label="订单管理说明" aria-describedby="metricTooltip"><span aria-hidden="true">?</span></button>
+          </article>
+          <article class="refund-advice-card refund-advice-logistics">
+            <header class="refund-advice-card-heading"><h3>处理物流异常</h3></header>
+            <dl class="refund-advice-metrics">
+              <div><dt>待处理物流异常订单</dt><dd>1 <small>笔</small></dd></div>
+              <div>
+                <dt>预计最高可避免退款金额 <button type="button" class="metric-definition" data-definition="advice|logisticsRefundLimit" aria-label="预计最高可避免退款金额说明" aria-describedby="metricTooltip"></button></dt>
+                <dd><strong>¥299.00</strong></dd>
+              </div>
+            </dl>
+            <p class="refund-split-only refund-task-fact">当前有 <b>1 笔</b>物流异常订单待处理。及时核查并跟进配送，可减少买家因未收到货而申请退款，预计最多可避免退款 <b>¥299.00</b> <button type="button" class="metric-definition" data-definition="advice|logisticsRefundLimit" aria-label="预计最高可避免退款金额说明" aria-describedby="metricTooltip"></button></p>
+            <div class="refund-advice-actions">
+              <button type="button" class="refund-advice-action refund-advice-action-primary" data-advice-action="物流核查" data-advice-message="可在售后小助手查看待处理的物流异常订单。">物流核查</button>
             </div>
-            <div class="refund-advice-action-group refund-split-secondary-action">
-              <button type="button" class="refund-advice-action" data-advice-action="自动发货">自动发货</button>
-              <button type="button" class="metric-definition refund-advice-help" data-definition="advice|automaticShipping" aria-label="自动发货说明" aria-describedby="metricTooltip"><span aria-hidden="true">?</span></button>
+          </article>
+          <article class="refund-advice-card">
+            <header class="refund-advice-card-heading">
+              <span class="refund-advice-tag">高退原因</span><h3>交付时效改进</h3>
+            </header>
+            <div class="refund-advice-product">
+              <div>
+                <p class="refund-advice-insight"><b>发货慢</b>相关退款订单占全店 <b>2.38%</b>，位列店铺退款原因 <b>TOP2</b>。</p>
+                <p class="refund-advice-impact">优化后日均退款金额最高可减少 <strong>¥14.14</strong></p>
+              </div>
+              <img src="assets/home/product-2.jpg" width="64" height="72" alt="示例商品" loading="lazy">
             </div>
-          </div>
-        </article>
-      </div>
+            <p class="refund-split-only refund-task-fact">发货慢位列店铺退款原因 <b>TOP2</b>。优先发出临近超时的订单，减少因等待发货导致的退款，预计每天最多少退 <b>¥14.14</b>。</p>
+            <div class="refund-advice-actions">
+              <div class="refund-advice-action-group">
+                <button type="button" class="refund-advice-action" data-advice-action="订单管理">订单管理</button>
+                <button type="button" class="metric-definition refund-advice-help" data-definition="advice|orderManagement" aria-label="订单管理说明" aria-describedby="metricTooltip"><span aria-hidden="true">?</span></button>
+              </div>
+              <div class="refund-advice-action-group refund-split-secondary-action">
+                <button type="button" class="refund-advice-action" data-advice-action="自动发货">自动发货</button>
+                <button type="button" class="metric-definition refund-advice-help" data-definition="advice|automaticShipping" aria-label="自动发货说明" aria-describedby="metricTooltip"><span aria-hidden="true">?</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
 
       <section class="refund-insights" aria-labelledby="refundInsightsTitle">
         <header class="refund-insights-head">
-          <h3 id="refundInsightsTitle"><img src="assets/refund-review/ai.svg" width="16" height="16" alt="">AI退款诊断</h3>
+          <h2 id="refundInsightsTitle"><img src="assets/refund-review/ai.svg" width="16" height="16" alt="">AI退款诊断</h2>
           <span>全店 · 11.01–11.30</span>
         </header>
         <div class="refund-insights-grid">
           <article class="refund-insight-card">
-            <div class="refund-insight-heading"><span class="refund-advice-tag">优先级一</span><h4>排查 3 款羽绒服的退款原因</h4></div>
+            <div class="refund-insight-heading"><span class="refund-advice-tag">优先级一</span><h3>排查 3 款羽绒服的退款原因</h3></div>
             <p>3 款商品退款金额合计 <b>¥15.60 万</b><span class="refund-split-only">。面包服 A 占近六成，先查这款退款集中的规格和原因，再按原因改尺码说明、核对商品描述或出货批次，减少同类退货。</span></p>
             <p class="refund-insight-next-step">逐款核对同批支付订单的退款率，再按规格拆解退款原因。</p>
             <button type="button" class="refund-insight-link" data-refund-insight="refundInsightProducts" aria-haspopup="dialog" aria-controls="refundAiDrawer">深度分析 <span aria-hidden="true">→</span></button>
           </article>
           <article class="refund-insight-card">
-            <div class="refund-insight-heading"><span class="refund-advice-tag">优先级二</span><h4>排查履约取消集中在哪</h4></div>
+            <div class="refund-insight-heading"><span class="refund-advice-tag">优先级二</span><h3>排查履约取消集中在哪</h3></div>
             <p>因履约或交付问题，支付后取消 <b>1,180 单</b>，环比 <b>+18.0%</b><span class="refund-split-only">。先核对实际退款，再查取消增量最大的仓库和商品，根据原因校准库存或调整发货安排，减少同类取消和退款。</span></p>
             <p class="refund-insight-next-step">先核对这些订单是否退款，再按发货仓、商品和原因定位增量。</p>
             <button type="button" class="refund-insight-link" data-refund-insight="refundInsightCancellations" aria-haspopup="dialog" aria-controls="refundAiDrawer">深度分析 <span aria-hidden="true">→</span></button>
           </article>
           <article class="refund-insight-card">
-            <div class="refund-insight-heading"><span class="refund-advice-tag">优先级三</span><h4>排查同系列跑鞋退款增长</h4></div>
+            <div class="refund-insight-heading"><span class="refund-advice-tag">优先级三</span><h3>排查同系列跑鞋退款增长</h3></div>
             <p>同系列 4 款跑鞋的退款单量均<b>超过上期的 2 倍</b><span class="refund-split-only">。先对比两期退款率，再核对偏大、偏小的买家反馈，针对问题尺码更新选码建议，减少买家因选错尺码而退货。</span></p>
             <p class="refund-insight-next-step">先核对两期支付单量和退款率，再查是否集中在特定尺码。</p>
             <button type="button" class="refund-insight-link" data-refund-insight="refundInsightShoes" aria-haspopup="dialog" aria-controls="refundAiDrawer">深度分析 <span aria-hidden="true">→</span></button>
           </article>
         </div>
       </section>
-    </section>
+    </div>
 
     <section class="panel products" aria-labelledby="topProductsTitle">
       <div class="section-head"><div class="head-left"><h2 id="topProductsTitle">TOP退款商品</h2><span class="subtle">展示退款金额 TOP20 商品</span></div><div class="product-controls"><form class="product-search-form" id="productSearchForm" role="search" aria-label="TOP退款商品搜索"><div class="product-search-input"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><button type="submit" class="review-search-submit" aria-label="搜索退款商品"><img src="assets/refund-review/search.svg" width="14" height="14" alt=""></button><input type="search" id="productSearch" aria-label="可搜索商品名称/货号/ID" placeholder="可搜索商品名称/货号/ID"></div><button type="submit" class="btn" id="productQuery">查询</button></form><label class="sr-only" for="productType">商品退款类型</label><select id="productType"><option value="all">全部 退款</option><option value="mid">发货前 退款</option><option value="transit">未收货 退款</option><option value="return">已收货 退货退款</option></select></div></div>
