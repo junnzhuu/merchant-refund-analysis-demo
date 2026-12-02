@@ -112,10 +112,10 @@
         bridge.suspend();
         active = value;
         document.body.dataset.refundView = value;
-        const advice = ['advice', 'split', 'paired'].includes(value);
-        aiSummary.hidden = advice;
-        aiAnalyze.hidden = !advice;
-        optimization.hidden = !advice || value === 'paired';
+        const showAdvicePanel = value === 'advice' || value === 'split';
+        aiSummary.hidden = showAdvicePanel || value === 'paired';
+        aiAnalyze.hidden = !showAdvicePanel;
+        optimization.hidden = !showAdvicePanel;
         adaptSharedControls(value);
         arrangeOverview(value);
         const [, label, shortLabel] = option;
