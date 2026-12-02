@@ -4,7 +4,8 @@
   const OPTIONS = [
     ['v0', '产品原型v0', 'v0'],
     ['review', '设计评审稿', '评审稿'],
-    ['advice', '经营建议布点版本', '经营建议']
+    ['advice', '经营建议布点版本', '经营建议'],
+    ['split', '退款优化并排版', '退款优化并排']
   ];
   const STORAGE_KEY = 'refund-analysis-view';
   const validView = value => OPTIONS.some(([key]) => key === value);
@@ -27,6 +28,15 @@
     const aiSummary = document.getElementById('refundAiSummary');
     const aiAnalyze = document.getElementById('refundAiAnalyze');
     const optimization = document.getElementById('refundOptimization');
+    const optimizationHome = document.createComment('refund optimization original location');
+    optimization.before(optimizationHome);
+    const trend = document.getElementById('refundTrendContent');
+    const trendHome = trend.parentElement;
+    const splitLayout = document.getElementById('refundSplitLayout');
+    const splitTrend = document.getElementById('refundSplitTrend');
+    const taskGrid = optimization.querySelector('.refund-advice-grid');
+    const logisticsTask = taskGrid.querySelector('.refund-advice-logistics');
+    const retentionTask = taskGrid.querySelector('.refund-advice-retention');
     const definitionClass = definitions?.className;
     const definitionHome = definitions ? document.createComment('refund definitions original location') : null;
     if (definitions) definitions.before(definitionHome);
@@ -51,7 +61,8 @@
     }
 
     function adaptSharedControls(value) {
-      const review = value === 'review' || value === 'advice';
+      const review = value !== 'v0';
+      document.body.dataset.refundLayout = review ? 'review' : 'v0';
       for (const [id, label] of [['brandSelect', '全部品牌'], ['categorySelect', '全部类目'], ['channelSelect', '全部出价渠道']]) {
         const select = document.getElementById(id);
         if (select?.options.length) select.options[0].textContent = review ? label : '全部';
@@ -63,6 +74,18 @@
         definitions.textContent = review ? '指标说明' : '查看指标说明';
         definitions.className = review ? 'btn refund-review-definitions' : definitionClass;
       }
+    }
+
+    function arrangeOverview(split) {
+      splitLayout.hidden = !split;
+      if (split) {
+        splitTrend.append(trend);
+        splitLayout.append(optimization);
+      } else {
+        trendHome.append(trend);
+        optimizationHome.after(optimization);
+      }
+      taskGrid.prepend(split ? logisticsTask : retentionTask);
     }
 
     function remember(value) {
@@ -80,11 +103,12 @@
         bridge.suspend();
         active = value;
         document.body.dataset.refundView = value;
-        const advice = value === 'advice';
+        const advice = value === 'advice' || value === 'split';
         aiSummary.hidden = advice;
         aiAnalyze.hidden = !advice;
         optimization.hidden = !advice;
         adaptSharedControls(value);
+        arrangeOverview(value === 'split');
         const [, label, shortLabel] = option;
         toggle.querySelector('.refund-view-current').textContent = shortLabel;
         toggle.title = label + '，点击切换';

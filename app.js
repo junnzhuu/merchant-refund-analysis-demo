@@ -18,7 +18,7 @@ function queryFor(start,end){const signature=JSON.stringify([state.basis,state.p
 function rowsFor(start,end){return queryFor(start,end).refunds}
 function currentRows(){return rowsFor(...range())}
 function byGroup(rows,fn){const map=new Map();for(const r of uniqueRecords(rows)){const key=fn(r);if(!map.has(key))map.set(key,[]);map.get(key).push(r)}return[...map].map(([key,items])=>({key,items,amount:total(items),count:count(items)}))}
-const isReviewView=()=>['review','advice'].includes(document.body.dataset.refundView);
+const isReviewView=()=>['review','advice','split'].includes(document.body.dataset.refundView);
 function changeText(value,previous,complete=true){
  const c=M.change(value,previous,complete),review=isReviewView();
  const arrow=review&&c.value!==null&&c.value!==0?`<span class="change-arrow"><img src="assets/refund-review/${c.value>0?'up':'down'}.svg" width="10" height="10" alt="${c.value>0?'上升':'下降'}"></span>`:'';
@@ -60,6 +60,11 @@ function render(){
  hideMetricTooltip();hideProductReasonTooltip();
  $('#refundAiSummary .refund-ai-summary-label').textContent=isReviewView()?'近7日退款分析':'AI 近7日退款分析：';
  const period=M.getPeriod(state),cur=queryFor(period.current.start,period.current.end),prev=queryFor(period.previous.start,period.previous.end),rows=cur.refunds,allAmount=total(rows);
+ if (document.body.dataset.refundView === 'split') {
+  const basis = state.basis === 'pay' ? '按支付时间' : '按退款时间';
+  const {start, end} = period.current;
+  $('#refundTrendScope').textContent = basis + ' · ' + (start === end ? start : start + ' 至 ' + end);
+ }
  $('#metrics').innerHTML=CARD_TYPES.map((type,i)=>(i?`<span class="metric-operator" aria-hidden="true">${i===1?'＝':'＋'}</span>`:'')+metricCard(cur,prev,type,allAmount,period.realtime)).join('');
  $$('.filter-field select').forEach(select=>{const active=select.selectedIndex>0;select.parentElement.classList.toggle('has-value',active);select.parentElement.querySelector('.filter-clear').hidden=!active});
  $('#downloadDetails').disabled=exporting;$('#downloadDetails').title='下载当前筛选条件下的核心数据、全部退款商品及退款原因（XLSX）';
@@ -76,11 +81,16 @@ function renderTrend(current,previous){
  const step=state.metric==='amount'?Math.max(amountStep,Math.ceil(max/4/amountStep)*amountStep):isRateMetric(state.metric)?Math.max(.01,Math.ceil(max/4/.01)*.01):Math.max(1,Math.ceil(max/4));
  const trend = $('#trend');
  const {width, height} = trend.getBoundingClientRect();
- const W = Math.max(800, Math.round(width || 1500));
+ const split = document.body.dataset.refundView === 'split';
+ const W = Math.max(split ? 1 : 800, Math.round(width || 1500));
  const defaultHeight = review ? 264 : 280;
- const advice = document.body.dataset.refundView === 'advice';
- const H = advice ? Math.round(height || defaultHeight) : defaultHeight;
- const upper=step*4,L=review?56:64,R=16,T=24,B=40,x=i=>labels.length===1?(L+W-R)/2:L+i*(W-L-R)/(labels.length-1),y=v=>T+(H-T-B)*(1-v/upper);
+ const compact = split || document.body.dataset.refundView === 'advice';
+ const H = compact ? Math.round(height || defaultHeight) : defaultHeight;
+ const upper=step*4,L=review?56:64,R=split?24:16,T=24,B=40,x=i=>labels.length===1?(L+W-R)/2:L+i*(W-L-R)/(labels.length-1),y=v=>T+(H-T-B)*(1-v/upper);
+ const lastLabelIndex = labels.length - 1;
+ const tickGap = 56;
+ const labelCapacity = Math.min(series.realtime ? 12 : 8, Math.max(2, Math.floor((W - L - R) / tickGap) + 1));
+ const labelStep = Math.max(1, Math.ceil(lastLabelIndex / (labelCapacity - 1)));
  const path=arr=>{let active=false;return arr.map((v,i)=>{if(v===null){active=false;return ''}const s=`${active?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`;active=true;return s}).join(' ')};
  const areaPath=()=>{
   const segments=[];let points=[];
@@ -93,10 +103,15 @@ function renderTrend(current,previous){
  if(review)svg+=`<path class="trend-area" d="${areaPath()}" fill="url(#refundTrendArea)" stroke="none" aria-hidden="true"/>`;
  svg+=`<path class="trend-line" data-series="current" d="${path(cur)}" fill="none" stroke="var(--dw-color-chart-1)" stroke-width="${review?1.5:2.3}" stroke-linejoin="round"/>`;
  if(labels.length===1||cur.filter(v=>v!==null).length===1)cur.forEach((v,i)=>{if(v!==null)svg+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--dw-color-chart-1)" stroke="white" stroke-width="1.5"/>`});
- labels.forEach((label,i)=>{if(series.realtime?i%2===0||i===23:labels.length<=8||i%Math.ceil(labels.length/8)===0||i===labels.length-1)svg+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" fill="var(--dw-color-chart-label)" font-size="12">${escapeHTML(label)}</text>`});
+ labels.forEach((label, i) => {
+  const show = split
+   ? i === 0 || i === lastLabelIndex || (i % labelStep === 0 && x(lastLabelIndex) - x(i) >= tickGap)
+   : series.realtime ? i % 2 === 0 || i === 23 : labels.length <= 8 || i % Math.ceil(labels.length / 8) === 0 || i === lastLabelIndex;
+  if (show) svg += `<text x="${x(i)}" y="${H-8}" text-anchor="middle" fill="var(--dw-color-chart-label)" font-size="12">${escapeHTML(label)}</text>`;
+ });
  if (series.realtime) {
   const hourText = (current.cutoff || data.cutoff || M.CUTOFF).slice(11, 13);
-  const hour = Number(hourText), px = x(hour), right = hour >= 20;
+  const hour = Number(hourText), px = x(hour), right = split ? px > W - 100 : hour >= 20;
   svg += `<line class="trend-cutoff" x1="${px}" x2="${px}" y1="${T}" y2="${H-B}" stroke="var(--dw-color-chart-reference)" stroke-dasharray="3 4"/><text x="${px + (right ? -8 : 8)}" ${right ? 'text-anchor="end"' : ''} y="17" font-size="12" fill="var(--dw-color-chart-label)">更新至 ${hourText}:00</text>`;
  }
  if(review)svg+=`<line id="trendHoverLine" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="#c8cad5" hidden aria-hidden="true"/><circle id="trendHoverDot" cx="0" cy="0" r="3.5" fill="var(--dw-color-chart-1)" stroke="white" stroke-width="1.5" hidden aria-hidden="true"/>`;
@@ -115,7 +130,7 @@ function renderTrend(current,previous){
    const time=escapeHTML(pointTimeLabel(i)),periodPrefix=series.realtime?'':series.currentLabel+' · ';
    tip.innerHTML=review?`<b>${time}</b><div><i></i>${metricName()}<strong>${shown}</strong></div>`:`<b>${metricName()}</b><div><i></i>${periodPrefix}${time}<strong>${shown}</strong></div>`;
    tip.hidden=false;
-   const tipHeight = H < defaultHeight ? tip.offsetHeight : 80;
+   const tipHeight = split || H < defaultHeight ? tip.offsetHeight : 80;
    tip.style.left=Math.min(Math.max(0,e.clientX-rect.left+15),Math.max(0,rect.width-(review?236:340)))+'px';
    tip.style.top=review?Math.min(Math.max(20,cur[i]===null?20:y(cur[i])+16),Math.max(0,H-tipHeight))+'px':'15px';
    if(review){const line=$('#trendHoverLine'),dot=$('#trendHoverDot');line.setAttribute('x1',x(i));line.setAttribute('x2',x(i));line.removeAttribute('hidden');dot.setAttribute('cx',x(i));dot.setAttribute('cy',cur[i]===null?y(0):y(cur[i]));dot.toggleAttribute('hidden',cur[i]===null)}

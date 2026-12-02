@@ -34,10 +34,10 @@ function fixture(current, overrides = {}) {
   };
 }
 
-function render(series, metric = 'amount', refundView = 'v0', cutoff = '2026-11-02 14:30:00', chartHeight = 0) {
+function render(series, metric = 'amount', refundView = 'v0', cutoff = '2026-11-02 14:30:00', chartHeight = 0, chartWidth = 1000) {
   let html = '', hits = [], tip;
   const host = {
-    getBoundingClientRect: () => ({ left: 0, width: 1000, height: chartHeight }),
+    getBoundingClientRect: () => ({ left: 0, width: chartWidth, height: chartHeight }),
     get innerHTML() { return html; },
     set innerHTML(value) {
       html = value;
@@ -236,6 +236,17 @@ test('advice chart uses the resized canvas for tick, hit and pointer positions',
   assert.equal('hidden' in view.hoverLine.attrs, true);
   assert.match(render(series, 'amount', 'advice', undefined, 264).svg, /viewBox="0 0 1000 264"/);
   assert.match(render(series, 'amount', 'review', undefined, 180).svg, /viewBox="0 0 1000 264"/);
+});
+
+test('split chart fits a narrow pane without dropping hover targets', () => {
+  const labels = Array.from({length: 24}, (_, hour) => String(hour).padStart(2, '0') + ':00');
+  const view = render(fixture(labels.map((_, hour) => hour), {labels, realtime: true}), 'count', 'split', undefined, 240, 302);
+  assert.match(view.svg, /viewBox="0 0 302 240"/);
+  assert.match(view.svg, />00:00<\/text>/);
+  assert.match(view.svg, />23:00<\/text>/);
+  assert(tags(view.svg, 'text').filter(tag => attribute(tag, 'text-anchor') === 'middle').length <= 5);
+  assert.equal(tags(view.svg, 'rect').filter(tag => attribute(tag, 'data-trend-index') !== undefined).length, 24);
+  assert.match(view.hover(23), /23:00/);
 });
 
 test('review realtime shading stops at the last available hour', () => {

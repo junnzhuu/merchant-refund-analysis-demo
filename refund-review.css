@@ -1,25 +1,25 @@
 /* Shared refund layout for the design review and operating advice variants. */
 .review-search-submit { display: none; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #refundAnalysisPage {
+body[data-demo-page="analysis"][data-refund-layout="review"] #refundAnalysisPage {
   padding-top: 80px;
   color: #14151a;
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #refundAnalysisPage .page-title {
+body[data-demo-page="analysis"][data-refund-layout="review"] #refundAnalysisPage .page-title {
   margin-bottom: 16px;
   align-items: flex-end;
   min-height: 60px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .page-title h1 {
+body[data-demo-page="analysis"][data-refund-layout="review"] .page-title h1 {
   margin-top: 8px;
   font: 600 24px/32px "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #refundHeadingActions {
+body[data-demo-page="analysis"][data-refund-layout="review"] #refundHeadingActions {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #refundHeadingActions #definitions {
+body[data-demo-page="analysis"][data-refund-layout="review"] #refundHeadingActions #definitions {
   height: 32px;
   padding: 0 12px;
   border: 1px solid #dcdce6;
@@ -30,56 +30,56 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   line-height: 30px;
   text-decoration: none;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #refundAnalysisPage .panel {
+body[data-demo-page="analysis"][data-refund-layout="review"] #refundAnalysisPage .panel {
   border: 0;
   outline: 0;
   border-radius: 0;
   background: #fff;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #refundAnalysisPage .filters {
+body[data-demo-page="analysis"][data-refund-layout="review"] #refundAnalysisPage .filters {
   min-height: 80px;
   padding: 24px;
   gap: 16px;
   border-radius: 4px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .filters .filter-scroll { padding: 0; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .filter-line {
+body[data-demo-page="analysis"][data-refund-layout="review"] .filters .filter-scroll { padding: 0; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .filter-line {
   gap: 12px;
   min-width: 929px;
   width: max-content;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .filter-line #basis {
+body[data-demo-page="analysis"][data-refund-layout="review"] .filter-line #basis {
   order: 0;
   flex: 0 0 174px;
   width: 174px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .filter-line #dateTrigger {
+body[data-demo-page="analysis"][data-refund-layout="review"] .filter-line #dateTrigger {
   order: 1;
   flex: 0 0 301px;
   width: 301px;
   gap: 4px;
   padding: 0 8px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .filter-line .brand-field {
+body[data-demo-page="analysis"][data-refund-layout="review"] .filter-line .brand-field {
   order: 2;
   flex: 0 0 127px;
   width: 127px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .filter-line .category-field {
+body[data-demo-page="analysis"][data-refund-layout="review"] .filter-line .category-field {
   order: 3;
   flex: 0 0 127px;
   width: 127px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .filter-line .channel-field {
+body[data-demo-page="analysis"][data-refund-layout="review"] .filter-line .channel-field {
   order: 4;
   flex: 0 0 152px;
   width: 152px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .filter-field {
+body[data-demo-page="analysis"][data-refund-layout="review"] .filter-field {
   padding-left: 12px;
   border-color: #dcdce6;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .filter-field > label {
+body[data-demo-page="analysis"][data-refund-layout="review"] .filter-field > label {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -89,9 +89,9 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   clip-path: inset(50%);
   white-space: nowrap;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .filter-line select,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productType,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #reasonType {
+body[data-demo-page="analysis"][data-refund-layout="review"] .filter-line select,
+body[data-demo-page="analysis"][data-refund-layout="review"] #productType,
+body[data-demo-page="analysis"][data-refund-layout="review"] #reasonType {
   background-image: url("assets/refund-review/select-arrow.svg");
   background-size: 16px 16px;
   border-color: #dcdce6;
@@ -99,19 +99,19 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   letter-spacing: .5px;
   color: #2b2c3c;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .filter-field.has-value select { background-image: none; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .date-trigger .rdp-trigger-label,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .date-trigger .rdp-trigger-range {
+body[data-demo-page="analysis"][data-refund-layout="review"] .filter-field.has-value select { background-image: none; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .date-trigger .rdp-trigger-label,
+body[data-demo-page="analysis"][data-refund-layout="review"] .date-trigger .rdp-trigger-range {
   font-size: 14px;
   letter-spacing: .1px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .date-trigger > .rdp-icon {
+body[data-demo-page="analysis"][data-refund-layout="review"] .date-trigger > .rdp-icon {
   width: 16px;
   height: 16px;
   background: url("assets/refund-review/calendar.svg") center no-repeat;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .date-trigger > .rdp-icon > * { opacity: 0; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #downloadDetails {
+body[data-demo-page="analysis"][data-refund-layout="review"] .date-trigger > .rdp-icon > * { opacity: 0; }
+body[data-demo-page="analysis"][data-refund-layout="review"] #downloadDetails {
   flex: 0 0 110px;
   width: 110px;
   padding: 0 16px;
@@ -120,7 +120,7 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   border-color: #dcdce6;
   color: #14151a;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #downloadDetails::before {
+body[data-demo-page="analysis"][data-refund-layout="review"] #downloadDetails::before {
   content: "";
   display: block;
   width: 14px;
@@ -128,22 +128,22 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   flex: none;
   background: url("assets/refund-review/download.svg") center no-repeat;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #downloadDetails > svg { display: none; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #refundAnalysisPage h2,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #trendHeading {
+body[data-demo-page="analysis"][data-refund-layout="review"] #downloadDetails > svg { display: none; }
+body[data-demo-page="analysis"][data-refund-layout="review"] #refundAnalysisPage h2,
+body[data-demo-page="analysis"][data-refund-layout="review"] #trendHeading {
   font-size: 16px;
   line-height: 24px;
   font-weight: 600;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .overview { padding: 20px 20px 24px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .overview .overview-head {
+body[data-demo-page="analysis"][data-refund-layout="review"] .overview { padding: 20px 20px 24px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .overview .overview-head {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 16px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .overview-head h2 { height: 24px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .refund-ai-summary {
+body[data-demo-page="analysis"][data-refund-layout="review"] .overview-head h2 { height: 24px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .refund-ai-summary {
   flex: none;
   width: 100%;
   height: 44px;
@@ -155,10 +155,10 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   font-size: 12px;
   line-height: 18px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .refund-ai-summary-icon {
+body[data-demo-page="analysis"][data-refund-layout="review"] .refund-ai-summary-icon {
   display: none;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .refund-ai-summary::before {
+body[data-demo-page="analysis"][data-refund-layout="review"] .refund-ai-summary::before {
   content: "";
   display: block;
   width: 16px;
@@ -167,22 +167,22 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   flex: none;
   background: url("assets/refund-review/ai.svg") center no-repeat;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .refund-ai-summary-label {
+body[data-demo-page="analysis"][data-refund-layout="review"] .refund-ai-summary-label {
   color: #01bfc3;
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .refund-ai-summary-copy { color: #14151a; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .refund-ai-summary-arrow { width: 12px; height: 12px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-grid {
+body[data-demo-page="analysis"][data-refund-layout="review"] .refund-ai-summary-copy { color: #14151a; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .refund-ai-summary-arrow { width: 12px; height: 12px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-grid {
   min-width: 1300px;
   margin-top: 16px;
   grid-template-columns: repeat(3, minmax(0,1fr) 20px) minmax(0,1fr);
   gap: 4px;
   padding: 1px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-operator {
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-operator {
   align-self: center;
   width: 20px;
   height: 20px;
@@ -192,9 +192,9 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   background: url("assets/refund-review/plus.svg") center no-repeat;
 }
 
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #metrics > .metric-operator:nth-child(2) { background: none; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #metrics > .metric-operator:nth-child(2)::before,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #metrics > .metric-operator:nth-child(2)::after {
+body[data-demo-page="analysis"][data-refund-layout="review"] #metrics > .metric-operator:nth-child(2) { background: none; }
+body[data-demo-page="analysis"][data-refund-layout="review"] #metrics > .metric-operator:nth-child(2)::before,
+body[data-demo-page="analysis"][data-refund-layout="review"] #metrics > .metric-operator:nth-child(2)::after {
   content: "";
   position: absolute;
   left: 2.5px;
@@ -203,11 +203,11 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   border-radius: 1px;
   background: #a9a9b9;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #metrics > .metric-operator:nth-child(2)::before { top: 6.666px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #metrics > .metric-operator:nth-child(2)::after { top: 11.666px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] #metrics > .metric-operator:nth-child(2)::before { top: 6.666px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] #metrics > .metric-operator:nth-child(2)::after { top: 11.666px; }
 
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-card,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-card.selected {
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-card,
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-card.selected {
   min-height: 160px;
   padding: 12px;
   border: 1px solid #f1f1f5;
@@ -215,23 +215,23 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   background: #fff;
   box-shadow: none;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-card.with-rate { min-height: 274px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-card-head {
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-card.with-rate { min-height: 274px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-card-head {
   height: 20px;
   min-height: 20px;
   align-items: center;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .card-select {
+body[data-demo-page="analysis"][data-refund-layout="review"] .card-select {
   font: 600 14px/20px "PingFang SC", "Microsoft YaHei", sans-serif;
   color: #14151a;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .amount-share { gap: 0; font-size: 12px; line-height: 20px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-card .amount-share b {
+body[data-demo-page="analysis"][data-refund-layout="review"] .amount-share { gap: 0; font-size: 12px; line-height: 20px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-card .amount-share b {
   color: #14151a;
   font: 400 12px/20px "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-content,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-rates {
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-content,
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-rates {
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,1fr);
   gap: 8px;
@@ -239,7 +239,7 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   padding: 0;
   border: 0;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-cell {
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-cell {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -250,8 +250,8 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   border-radius: 2px;
   background: #f8f8fa;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-cell.is-active { border-color: #01c2c3; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-definition-label {
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-cell.is-active { border-color: #01c2c3; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-definition-label {
   height: 20px;
   gap: 3px;
   color: #4c4c59;
@@ -259,15 +259,15 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   letter-spacing: .5px;
   white-space: nowrap;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-definition {
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-definition {
   width: 14px;
   height: 14px;
   flex: none;
   background: url("assets/refund-review/question.svg") center no-repeat;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-definition > svg { visibility: hidden; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-value,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-cell.is-active .metric-value {
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-definition > svg { visibility: hidden; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-value,
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-cell.is-active .metric-value {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -282,14 +282,14 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   color: #14151a;
   text-align: left;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-value strong,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-cell.is-active .metric-value strong {
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-value strong,
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-cell.is-active .metric-value strong {
   color: #14151a;
   font: 600 20px/28px "PingFang SC", "Microsoft YaHei", sans-serif;
   letter-spacing: -.5px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-cell.is-active .metric-definition-label { color: #4c4c59; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-value .change {
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-cell.is-active .metric-definition-label { color: #4c4c59; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .metric-value .change {
   display: flex;
   align-items: center;
   gap: 3px;
@@ -298,30 +298,30 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   font: 400 12px/16px "PingFang SC", "Microsoft YaHei", sans-serif;
   white-space: nowrap;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .change b {
+body[data-demo-page="analysis"][data-refund-layout="review"] .change b {
   display: inline-flex;
   align-items: center;
   gap: 2px;
   color: #14151a;
   font-weight: 400;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .change-arrow,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .change-arrow img {
+body[data-demo-page="analysis"][data-refund-layout="review"] .change-arrow,
+body[data-demo-page="analysis"][data-refund-layout="review"] .change-arrow img {
   display: inline-block;
   width: 10px;
   height: 10px;
   flex: none;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .chart-head {
+body[data-demo-page="analysis"][data-refund-layout="review"] .chart-head {
   min-height: 40px;
   margin-top: 20px;
   gap: 16px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .trend {
+body[data-demo-page="analysis"][data-refund-layout="review"] .trend {
   height: 264px;
   margin-top: 16px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .trend-tooltip {
+body[data-demo-page="analysis"][data-refund-layout="review"] .trend-tooltip {
   min-width: 220px;
   padding: 16px 12px;
   border: 0;
@@ -332,17 +332,17 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   line-height: 20px;
   box-shadow: 0 3px 10px rgb(0 0 0 / 12%);
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .trend-tooltip b,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .trend-tooltip h4 {
+body[data-demo-page="analysis"][data-refund-layout="review"] .trend-tooltip b,
+body[data-demo-page="analysis"][data-refund-layout="review"] .trend-tooltip h4 {
   display: block;
   margin: 0 0 8px;
   color: #14151a;
   font-size: 12px;
   font-weight: 500;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-controls { gap: 16px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-search-form { gap: 0; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-search-input {
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-controls { gap: 16px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-search-form { gap: 0; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-search-input {
   flex: 0 0 216px;
   width: 216px;
   max-width: 216px;
@@ -350,8 +350,8 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   gap: 4px;
   border-color: #dcdce6;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-search-input > svg { display: none; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .review-search-submit {
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-search-input > svg { display: none; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .review-search-submit {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -363,39 +363,39 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   border-radius: 0;
   background: transparent;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .review-search-submit img { display: block; width: 14px; height: 14px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productSearch { font-size: 14px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productQuery { display: none; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productType {
+body[data-demo-page="analysis"][data-refund-layout="review"] .review-search-submit img { display: block; width: 14px; height: 14px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] #productSearch { font-size: 14px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] #productQuery { display: none; }
+body[data-demo-page="analysis"][data-refund-layout="review"] #productType {
   width: 176px;
   min-width: 176px;
   background-image: url("assets/refund-review/small-select-arrow.svg");
   background-size: 14px 14px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #reasonType {
+body[data-demo-page="analysis"][data-refund-layout="review"] #reasonType {
   width: 136px;
   min-width: 136px;
   background-image: url("assets/refund-review/small-select-arrow.svg");
   background-size: 14px 14px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .products .top-products-table {
+body[data-demo-page="analysis"][data-refund-layout="review"] .products .top-products-table {
   min-width: 1136px;
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 14px;
   line-height: 22px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .products .top-products-table.has-rates { min-width: 1632px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .top-products-table .col-product { width: 360px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .top-products-table.has-rates .col-product { width: 316px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .top-products-table.has-rates .col-amountRate,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .top-products-table.has-rates .col-rate { width: 132px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .top-products-table .col-amount { width: 132px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .top-products-table .col-paidAmount { width: 144px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .top-products-table .col-count,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .top-products-table .col-paid { width: 132px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .top-products-table .col-reasons { width: 512px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .products .top-products-table thead th,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-analysis-table thead th {
+body[data-demo-page="analysis"][data-refund-layout="review"] .products .top-products-table.has-rates { min-width: 1632px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .top-products-table .col-product { width: 360px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .top-products-table.has-rates .col-product { width: 316px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .top-products-table.has-rates .col-amountRate,
+body[data-demo-page="analysis"][data-refund-layout="review"] .top-products-table.has-rates .col-rate { width: 132px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .top-products-table .col-amount { width: 132px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .top-products-table .col-paidAmount { width: 144px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .top-products-table .col-count,
+body[data-demo-page="analysis"][data-refund-layout="review"] .top-products-table .col-paid { width: 132px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .top-products-table .col-reasons { width: 512px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .products .top-products-table thead th,
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-analysis-table thead th {
   height: 48.5px;
   padding: 12px 16px;
   border-bottom-color: #f1f1f5;
@@ -404,16 +404,16 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   font-weight: 400;
   text-align: left;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-column-head,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-column-head { justify-content: flex-start; gap: 4px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-sort,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-sort {
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-column-head,
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-column-head { justify-content: flex-start; gap: 4px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-sort,
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-sort {
   font-weight: 400;
   color: #4c4c59;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-sort.is-active,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-sort.is-active { color: #4c4c59; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .products .top-products-table td:not(.product-empty) {
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-sort.is-active,
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-sort.is-active { color: #4c4c59; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .products .top-products-table td:not(.product-empty) {
   height: 107.5px;
   padding: 12px 16px;
   color: #14151a;
@@ -422,39 +422,39 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   text-align: left;
   border-color: #f1f1f5;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .products .top-products-table th:first-child,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .products .top-products-table td:first-child {
+body[data-demo-page="analysis"][data-refund-layout="review"] .products .top-products-table th:first-child,
+body[data-demo-page="analysis"][data-refund-layout="review"] .products .top-products-table td:first-child {
   box-shadow: none;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .top-products-table .thumb {
+body[data-demo-page="analysis"][data-refund-layout="review"] .top-products-table .thumb {
   width: 48px;
   height: 64px;
   border: 0;
   border-radius: 0;
   background: #f8f8fa;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .top-products-table .product-info { gap: 12px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-name { color: #14151a; font-size: 14px; line-height: 22px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-code,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-meta {
+body[data-demo-page="analysis"][data-refund-layout="review"] .top-products-table .product-info { gap: 12px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-name { color: #14151a; font-size: 14px; line-height: 22px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-code,
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-meta {
   margin-top: 0;
   color: #7f7f8e;
   font-size: 12px;
   line-height: 20px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-meta {
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-meta {
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .identifier-value { color: #7f7f8e; font-family: inherit; font-weight: 400; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .copy-identifier {
+body[data-demo-page="analysis"][data-refund-layout="review"] .identifier-value { color: #7f7f8e; font-family: inherit; font-weight: 400; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .copy-identifier {
   position: relative;
   width: 14px;
   height: 14px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .copy-identifier > svg { visibility: hidden; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .copy-identifier::before {
+body[data-demo-page="analysis"][data-refund-layout="review"] .copy-identifier > svg { visibility: hidden; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .copy-identifier::before {
   content: "";
   position: absolute;
   left: 1.75px;
@@ -464,14 +464,14 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   background: url("assets/refund-review/copy-shape.svg") center no-repeat;
   mask: url("assets/refund-review/copy-mask.svg") -1.75px -1.1667px / 14px 14px no-repeat;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .products .top-products-table .sku-row td {
+body[data-demo-page="analysis"][data-refund-layout="review"] .products .top-products-table .sku-row td {
   height: 96px;
   background: #f8f8fa;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .products .top-products-table .sku-row td:first-child { padding-left: 32px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .top-products-table .sku-product-info .thumb { width: 48px; height: 64px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-reasons { padding: 0; font-size: 12px; line-height: 20px; color: #4c4c59; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-reasons > span {
+body[data-demo-page="analysis"][data-refund-layout="review"] .products .top-products-table .sku-row td:first-child { padding-left: 32px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .top-products-table .sku-product-info .thumb { width: 48px; height: 64px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-reasons { padding: 0; font-size: 12px; line-height: 20px; color: #4c4c59; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-reasons > span {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -479,8 +479,8 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   line-height: 20px;
   white-space: normal;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-analysis-table tbody th,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-analysis-table tbody td {
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-analysis-table tbody th,
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-analysis-table tbody td {
   height: 49.5px;
   padding: 13px 16px;
   font-size: 14px;
@@ -489,23 +489,23 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   color: #14151a;
   border-color: #f1f1f5;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-analysis-table tbody .reason-child-row th { padding-left: 46px; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-analysis-table tbody .reason-child-row th,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-analysis-table tbody .reason-child-row td { background: #f8f8fa; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-expand {
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-analysis-table tbody .reason-child-row th { padding-left: 46px; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-analysis-table tbody .reason-child-row th,
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-analysis-table tbody .reason-child-row td { background: #f8f8fa; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-expand {
   display: flex;
   color: #14151a;
   font-weight: 400;
   gap: 8px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-expand svg {
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-expand svg {
   width: 14px;
   height: 14px;
   background: url("assets/refund-review/reason-expand.svg") center no-repeat;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-expand svg > * { opacity: 0; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .table-footer,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-table-footer {
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-expand svg > * { opacity: 0; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .table-footer,
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-table-footer {
   justify-content: flex-end;
   gap: 24px;
   min-height: 46px;
@@ -515,9 +515,9 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   font-size: 14px;
   line-height: 20px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #reasonNote { display: none; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productPagination,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #reasonPagination {
+body[data-demo-page="analysis"][data-refund-layout="review"] #reasonNote { display: none; }
+body[data-demo-page="analysis"][data-refund-layout="review"] #productPagination,
+body[data-demo-page="analysis"][data-refund-layout="review"] #reasonPagination {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -525,8 +525,8 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   font-size: 14px;
   line-height: 20px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productPagination button,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #reasonPagination button {
+body[data-demo-page="analysis"][data-refund-layout="review"] #productPagination button,
+body[data-demo-page="analysis"][data-refund-layout="review"] #reasonPagination button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -540,23 +540,23 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   color: #4c4c59;
   background: #fff;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productPagination button.current,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #reasonPagination button.current {
+body[data-demo-page="analysis"][data-refund-layout="review"] #productPagination button.current,
+body[data-demo-page="analysis"][data-refund-layout="review"] #reasonPagination button.current {
   color: #01bfc3;
   border-color: #01c2c3;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productPagination button:disabled,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #reasonPagination button:disabled { color: #a9a9b9; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-page-jump,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-page-jump {
+body[data-demo-page="analysis"][data-refund-layout="review"] #productPagination button:disabled,
+body[data-demo-page="analysis"][data-refund-layout="review"] #reasonPagination button:disabled { color: #a9a9b9; }
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-page-jump,
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-page-jump {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   margin-left: 4px;
   white-space: nowrap;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-page-jump input,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-page-jump input {
+body[data-demo-page="analysis"][data-refund-layout="review"] .product-page-jump input,
+body[data-demo-page="analysis"][data-refund-layout="review"] .reason-page-jump input {
   width: 48px;
   height: 30px;
   padding: 0 8px;
@@ -567,15 +567,15 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   text-align: center;
   font-size: 14px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productPagination > span,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #reasonPagination > span {
+body[data-demo-page="analysis"][data-refund-layout="review"] #productPagination > span,
+body[data-demo-page="analysis"][data-refund-layout="review"] #reasonPagination > span {
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productPagination > .product-page-size,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #reasonPagination > .product-page-size {
+body[data-demo-page="analysis"][data-refund-layout="review"] #productPagination > .product-page-size,
+body[data-demo-page="analysis"][data-refund-layout="review"] #reasonPagination > .product-page-size {
   position: relative;
   flex: none;
   min-width: 84px;
@@ -590,9 +590,9 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   background: url("assets/refund-review/small-select-arrow.svg") right 8px center no-repeat;
 }
 
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #refundAnalysisPage .bottom-note,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #refundAnalysisPage > footer { display: none; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productReasonsTooltip {
+body[data-demo-page="analysis"][data-refund-layout="review"] #refundAnalysisPage .bottom-note,
+body[data-demo-page="analysis"][data-refund-layout="review"] #refundAnalysisPage > footer { display: none; }
+body[data-demo-page="analysis"][data-refund-layout="review"] #productReasonsTooltip {
   width: 360px;
   max-width: calc(100vw - 24px);
   max-height: calc(100vh - 24px);
@@ -605,22 +605,22 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   color: #4c4c59;
   font: 400 14px/22px "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productReasonsTooltip h4 {
+body[data-demo-page="analysis"][data-refund-layout="review"] #productReasonsTooltip h4 {
   margin: 0 0 4px;
   color: #14151a;
   font-size: 14px;
   line-height: 22px;
   font-weight: 500;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productReasonsTooltip .product-reasons-context,
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productReasonsTooltip .product-reasons-note { display: none; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productReasonsTooltip .product-reasons-list {
+body[data-demo-page="analysis"][data-refund-layout="review"] #productReasonsTooltip .product-reasons-context,
+body[data-demo-page="analysis"][data-refund-layout="review"] #productReasonsTooltip .product-reasons-note { display: none; }
+body[data-demo-page="analysis"][data-refund-layout="review"] #productReasonsTooltip .product-reasons-list {
   max-height: min(418px, calc(100vh - 80px));
   margin: 0;
   padding: 0;
   overflow-y: auto;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productReasonsTooltip .product-reasons-list > div {
+body[data-demo-page="analysis"][data-refund-layout="review"] #productReasonsTooltip .product-reasons-list > div {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -631,15 +631,15 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   font-size: 14px;
   line-height: 22px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productReasonsTooltip .product-reasons-list span { flex: 1; min-width: 0; }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productReasonsTooltip .product-reasons-list strong {
+body[data-demo-page="analysis"][data-refund-layout="review"] #productReasonsTooltip .product-reasons-list span { flex: 1; min-width: 0; }
+body[data-demo-page="analysis"][data-refund-layout="review"] #productReasonsTooltip .product-reasons-list strong {
   flex: 0 0 64px;
   width: 64px;
   font-weight: 400;
   text-align: right;
   line-height: 22px;
 }
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productReasonsTooltip::after {
+body[data-demo-page="analysis"][data-refund-layout="review"] #productReasonsTooltip::after {
   content: "";
   position: absolute;
   top: var(--reason-arrow-y, calc(50% - 6px));
@@ -649,7 +649,7 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
   background: url("assets/refund-review/tooltip-arrow.svg") center no-repeat;
 }
 
-body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #productReasonsTooltip[data-placement="bottom"]::after {
+body[data-demo-page="analysis"][data-refund-layout="review"] #productReasonsTooltip[data-placement="bottom"]::after {
   top: -10px;
   right: auto;
   left: 24px;
@@ -657,23 +657,23 @@ body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-vie
 }
 
 @media (min-width: 1920px) {
-  body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .chart-head { margin-top: 31px; }
+  body[data-demo-page="analysis"][data-refund-layout="review"] .chart-head { margin-top: 31px; }
 }
 
 @media (max-width: 1919px) {
-  body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .metric-grid { min-width: 1302px; }
+  body[data-demo-page="analysis"][data-refund-layout="review"] .metric-grid { min-width: 1302px; }
 }
 
 @media (max-width: 1100px) {
-  body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) #refundAnalysisPage { padding-top: 80px; }
+  body[data-demo-page="analysis"][data-refund-layout="review"] #refundAnalysisPage { padding-top: 80px; }
 }
 @media (max-width: 760px) {
-  body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .chart-head,
-  body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .products .section-head {
+  body[data-demo-page="analysis"][data-refund-layout="review"] .chart-head,
+  body[data-demo-page="analysis"][data-refund-layout="review"] .products .section-head {
     flex-wrap: wrap;
     align-items: flex-start;
   }
-  body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .product-controls { max-width: 100%; }
-  body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .products .table-footer,
-  body[data-demo-page="analysis"]:is([data-refund-view="review"], [data-refund-view="advice"]) .reason-table-footer { overflow-x: auto; }
+  body[data-demo-page="analysis"][data-refund-layout="review"] .product-controls { max-width: 100%; }
+  body[data-demo-page="analysis"][data-refund-layout="review"] .products .table-footer,
+  body[data-demo-page="analysis"][data-refund-layout="review"] .reason-table-footer { overflow-x: auto; }
 }

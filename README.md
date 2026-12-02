@@ -10,11 +10,12 @@
 
 ## 退款分析版本
 
-退款分析页左下角的「版本」入口可切换「产品原型v0」「设计评审稿」和「经营建议布点版本」。首次无参数访问默认v0，显式URL优先于本标签页记忆。参数 `refundView=v0|review|advice` 与既有 `verify`、`rcVariant` 和hash路由兼容。
+退款分析页左下角的「版本」入口可切换「产品原型v0」「设计评审稿」「经营建议布点版本」和「退款优化并排版」。首次无参数访问默认v0，显式URL优先于本标签页记忆。参数 `refundView=v0|review|advice|split` 与既有 `verify`、`rcVariant` 和hash路由兼容。
 
 - `?refundView=v0&rcVariant=3#/data/refund-analysis`：保留原产品布局。
 - `?refundView=review&rcVariant=3#/data/refund-analysis`：按Figma退款分析1440／1920默认稿、SKU及原因展开／悬停稿展示。设计稿商品详情抽屉已废弃，不实现。
 - `?refundView=advice&rcVariant=3#/data/refund-analysis`：核心数据标题旁的「帮我分析数据」打开得参谋退款分析抽屉。核心数据与TOP退款商品之间展示「退款优化」任务卡，使用与筛选独立的固定示例数据，卡片操作按钮显示演示提示。
+- 通过 `?refundView=split&rcVariant=3#/data/refund-analysis` 打开并排版。窗口宽度达到 1600px 时，数据趋势和退款优化并排。优化区先显示可执行动作，再显示按优先级排序的 AI 退款诊断。较窄窗口依次展示趋势和优化区。
 
 经营建议布点版本在浏览器内容区宽度达到 1600px 时收紧筛选区和核心数据的纵向间距，趋势图采用 180px 高度。在 1920 × 1080 内容区内，首屏完整展示退款优化标题、三张任务卡及操作按钮。
 
