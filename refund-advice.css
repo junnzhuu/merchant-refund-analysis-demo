@@ -233,6 +233,116 @@ body[data-demo-page="analysis"][data-refund-view="advice"] .overview .overview-h
   outline-offset: 2px;
 }
 
+.refund-insights {
+  margin-top: var(--dw-space-16);
+  padding-top: var(--dw-space-12);
+  border-top: 1px solid var(--dw-color-border);
+}
+
+.refund-insights-head,
+.refund-insights-head h3,
+.refund-insight-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: var(--dw-space-8);
+}
+
+.refund-insights-head,
+.refund-insight-dialog-head { justify-content: space-between; }
+
+.refund-insights-head {
+  flex-wrap: wrap;
+  margin-bottom: var(--dw-space-12);
+}
+
+.refund-insights-head h3 {
+  margin: 0;
+  color: #07565b;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.refund-insights-head > span,
+.refund-insight-scope {
+  color: var(--dw-color-text-secondary);
+  font-size: var(--dw-font-body-sm-size);
+}
+
+.refund-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--dw-space-12);
+}
+
+.refund-insight-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--dw-space-4);
+  padding: var(--dw-space-12) var(--dw-space-16);
+  border: 1px solid #dcefeb;
+  border-radius: var(--dw-radius-lg);
+  background: var(--dw-color-brand-subtle);
+}
+
+.refund-insight-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dw-space-4) var(--dw-space-8);
+}
+
+.refund-insight-card h4,
+.refund-insight-card p { margin: 0; }
+.refund-insight-card h4 { font-size: 14px; line-height: 22px; }
+.refund-insight-card p { color: var(--dw-color-text-secondary); line-height: 22px; }
+.refund-insight-card b { color: #07565b; }
+
+.refund-insight-link {
+  margin-top: auto;
+  padding: var(--dw-space-4) 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--dw-color-info);
+  font: inherit;
+  font-weight: var(--dw-font-weight-medium);
+}
+
+.refund-insight-link:hover { text-decoration: underline; }
+
+.refund-insight-dialog {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  padding: var(--dw-space-20);
+  border: 0;
+  border-radius: var(--dw-radius-lg);
+  color: var(--dw-color-text);
+  box-shadow: var(--dw-shadow-dialog);
+}
+
+.refund-insight-dialog::backdrop { background: rgb(20 21 26 / 48%); }
+.refund-insight-dialog-head h2 { margin: 0; font-size: 18px; }
+.refund-insight-dialog h3 { margin: var(--dw-space-16) 0 var(--dw-space-4); font-size: 14px; }
+.refund-insight-dialog p { margin: var(--dw-space-8) 0 0; line-height: 22px; }
+
+.refund-insight-table {
+  width: 100%;
+  margin-top: var(--dw-space-12);
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.refund-insight-table :is(th, td) {
+  padding: var(--dw-space-8);
+  border-bottom: 1px solid var(--dw-color-divider);
+  text-align: left;
+}
+
+.refund-insight-table th { font-weight: var(--dw-font-weight-medium); }
+.refund-insight-table :is(th, td):not(:first-child) { text-align: right; white-space: nowrap; }
+.refund-insight-table thead { background: var(--dw-color-table-header); }
+.refund-insight-table tfoot td { font-weight: var(--dw-font-weight-semibold); }
+
 @media (min-width: 1600px) {
   body[data-demo-page="analysis"][data-refund-view="advice"] #refundAnalysisPage .page-title {
     margin-bottom: var(--dw-space-12);

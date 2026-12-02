@@ -149,6 +149,12 @@
   document.querySelectorAll('[data-advice-action]').forEach(button => {
     button.addEventListener('click', () => toast(button.dataset.adviceMessage || button.dataset.adviceAction + '为演示入口'));
   });
+  document.querySelectorAll('[data-refund-insight]').forEach(button => {
+    button.addEventListener('click', () => {
+      bridge.suspend();
+      document.getElementById(button.getAttribute('aria-controls')).showModal();
+    });
+  });
   returnTopbar.querySelectorAll('button').forEach(button => button.addEventListener('click', () => toast(button.textContent.trim() + '为演示入口')));
   returnFloats.querySelector('[data-return-ai]').addEventListener('click', event => ai.open({sourceLabel: LABELS[currentPage] || '退货中心', opener: event.currentTarget}));
   returnFloats.querySelector('[data-return-support]').addEventListener('click', () => toast('客服为页面演示入口'));
