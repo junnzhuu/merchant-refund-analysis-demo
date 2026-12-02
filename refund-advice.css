@@ -35,8 +35,7 @@ body[data-demo-page="analysis"][data-refund-view="advice"] .overview .overview-h
 .refund-advice-heading h2,
 .refund-advice-card-heading h3 { margin: 0; }
 
-.refund-advice-heading > span,
-.refund-advice-period {
+.refund-advice-heading > span {
   color: var(--dw-color-text-secondary);
   font-size: var(--dw-font-body-sm-size);
 }
@@ -48,7 +47,6 @@ body[data-demo-page="analysis"][data-refund-view="advice"] .overview .overview-h
 }
 
 .refund-advice-card {
-  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--dw-space-12);
@@ -66,7 +64,24 @@ body[data-demo-page="analysis"][data-refund-view="advice"] .overview .overview-h
   line-height: var(--dw-font-title-md-line-height);
 }
 
-.refund-advice-period { margin-inline-start: auto; }
+.refund-advice-retention { gap: var(--dw-space-8); }
+
+.refund-advice-retention-copy {
+  display: grid;
+  gap: var(--dw-space-4);
+  color: var(--dw-color-text-secondary);
+  font-size: var(--dw-font-body-sm-size);
+  line-height: var(--dw-font-body-sm-line-height);
+}
+
+.refund-advice-retention-copy p { margin: 0; }
+.refund-advice-retention-loss { white-space: nowrap; }
+
+.refund-advice-retention-copy b {
+  color: var(--dw-color-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
 .refund-advice-tag {
   padding: 0 var(--dw-space-6);
@@ -83,10 +98,6 @@ body[data-demo-page="analysis"][data-refund-view="advice"] .overview .overview-h
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--dw-space-8);
   margin: 0;
-}
-
-.refund-advice-metrics-three {
-  grid-template-columns: minmax(min-content, .85fr) minmax(min-content, 1.15fr) minmax(min-content, 1.05fr);
 }
 
 .refund-advice-metrics > div {
@@ -123,15 +134,8 @@ body[data-demo-page="analysis"][data-refund-view="advice"] .overview .overview-h
   font-weight: var(--dw-font-weight-regular);
 }
 
-.refund-advice-note,
 .refund-advice-insight,
 .refund-advice-impact { margin: 0; }
-
-.refund-advice-note {
-  color: var(--dw-color-text-secondary);
-  font-size: var(--dw-font-body-sm-size);
-  line-height: var(--dw-font-body-sm-line-height);
-}
 
 .refund-advice-insight,
 .refund-advice-impact {
@@ -267,11 +271,6 @@ body[data-demo-page="analysis"][data-refund-view="advice"] .overview .overview-h
     height: 180px;
     margin-top: var(--dw-space-8);
   }
-}
-
-@container (max-width: 300px) {
-  .refund-advice-metrics-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .refund-advice-metrics-three > div:last-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 760px) {

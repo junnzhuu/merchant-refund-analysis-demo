@@ -147,7 +147,7 @@
     button.addEventListener('click', () => toast(button.dataset.demoAction + '为演示入口'));
   });
   document.querySelectorAll('[data-advice-action]').forEach(button => {
-    button.addEventListener('click', () => toast(button.dataset.adviceAction + '为演示入口'));
+    button.addEventListener('click', () => toast(button.dataset.adviceMessage || button.dataset.adviceAction + '为演示入口'));
   });
   returnTopbar.querySelectorAll('button').forEach(button => button.addEventListener('click', () => toast(button.textContent.trim() + '为演示入口')));
   returnFloats.querySelector('[data-return-ai]').addEventListener('click', event => ai.open({sourceLabel: LABELS[currentPage] || '退货中心', opener: event.currentTarget}));
