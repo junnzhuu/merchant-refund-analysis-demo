@@ -146,15 +146,16 @@
           </div>
         </article>
         <article class="refund-advice-card">
-          <header class="refund-advice-card-heading"><h3>关注物流/发货风险</h3></header>
-          <p class="refund-advice-insight">24 小时内发货，退款率最高可降低 <strong>17.72%</strong></p>
+          <header class="refund-advice-card-heading"><h3>处理物流异常</h3></header>
           <dl class="refund-advice-metrics">
-            <div><dt>发货风险订单</dt><dd>5 <small>笔</small></dd></div>
-            <div><dt>物流异常订单</dt><dd>1 <small>笔</small></dd></div>
+            <div><dt>待处理物流异常订单</dt><dd>1 <small>笔</small></dd></div>
+            <div>
+              <dt>预计最高可避免退款金额 <button type="button" class="metric-definition" data-definition="advice|logisticsRefundLimit" aria-label="预计最高可避免退款金额说明" aria-describedby="metricTooltip"></button></dt>
+              <dd><strong>¥299.00</strong></dd>
+            </div>
           </dl>
           <div class="refund-advice-actions">
-            <button type="button" class="refund-advice-action" data-advice-action="优先发货">优先发货</button>
-            <button type="button" class="refund-advice-action" data-advice-action="物流核查">物流核查</button>
+            <button type="button" class="refund-advice-action refund-advice-action-primary" data-advice-action="物流核查" data-advice-message="可在售后小助手查看待处理的物流异常订单。">物流核查</button>
           </div>
         </article>
         <article class="refund-advice-card">
@@ -492,7 +493,7 @@
   <script src="metric-definitions.js?v=core-tooltip-copy-2"></script>
   <script src="date-picker.js?v=20261110-date-presets-1"></script>
   <script src="refund-export.js?v=20261112-refund-stages-1"></script>
-  <script src="app.js?v=refund-advice-fold-1"></script>
+  <script src="app.js?v=logistics-refund-limit-1"></script>
   <script src="refund-view.js?v=refund-advice-ai-1"></script>
   <script src="return-center-variants.js?v=20261110-date-presets-1"></script>
   <script src="return-center.js?v=20261105-entry-options-2"></script>

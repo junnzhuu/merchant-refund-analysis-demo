@@ -269,6 +269,7 @@ const productMetricDefinitions={
  reasons:['在当前筛选条件下，退款原因占比＝该原因的退款金额 ÷ 对应商品或规格的退款总金额。']
 };
 const adviceDefinitions = {
+ logisticsRefundLimit: ['假设物流异常未处理时，这些订单均按用户实付金额全额退款。金额为这批订单的用户实付金额之和。'],
  orderManagement: ['查看待发货订单，优先处理临近发货时限的订单。'],
  automaticShipping: ['为符合条件的订单配置自动发货，减少手动处理等待时间。']
 };
