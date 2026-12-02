@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="return-center-variants.css?v=20261105-entry-options-2">
   <link rel="stylesheet" href="assistant-replica.css?v=20261109-card-heading-1">
   <link rel="stylesheet" href="refund-review.css?v=refund-split-1">
-  <link rel="stylesheet" href="refund-advice.css?v=refund-split-3">
+  <link rel="stylesheet" href="refund-advice.css?v=refund-paired-1">
   <link rel="stylesheet" href="refund-view.css?v=20261109-review-1">
   <link rel="stylesheet" href="home-page.css?v=home-dashboard-3">
   <link rel="stylesheet" href="home-metrics.css?v=home-dashboard-2">
@@ -113,9 +113,9 @@
       <button type="button" class="btn download-details" id="downloadDetails" title="下载当前筛选条件下的核心数据、全部退款商品及退款原因（XLSX）"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M3 10v3h10v-3"/></svg>下载明细</button>
     </section>
 
-    <section class="panel overview">
+    <section class="panel overview" id="refundOverview" aria-labelledby="refundOverviewTitle">
       <div class="section-head overview-head">
-        <h2>核心数据</h2>
+        <h2 id="refundOverviewTitle">核心数据</h2>
         <button type="button" class="btn refund-advice-analyze" id="refundAiAnalyze" aria-haspopup="dialog" aria-controls="refundAiDrawer" hidden>
           <img src="assets/refund-review/ai.svg" width="16" height="16" alt="">帮我分析数据
         </button>
@@ -133,7 +133,7 @@
       <section id="refundSplitTrend" class="panel" aria-labelledby="trendHeading"></section>
     </div>
     <div class="panel refund-advice" id="refundOptimization" hidden>
-      <section aria-labelledby="refundOptimizationTitle">
+      <section class="refund-task-panel" aria-labelledby="refundOptimizationTitle">
         <header class="refund-advice-heading">
           <h2 id="refundOptimizationTitle"><span class="refund-advice-default-title">退款优化</span><span class="refund-split-only">退款优化待办</span></h2>
           <span>示例数据</span>
@@ -597,8 +597,8 @@
   <script src="metric-definitions.js?v=core-tooltip-copy-2"></script>
   <script src="date-picker.js?v=20261110-date-presets-1"></script>
   <script src="refund-export.js?v=20261112-refund-stages-1"></script>
-  <script src="app.js?v=refund-split-1"></script>
-  <script src="refund-view.js?v=refund-split-1"></script>
+  <script src="app.js?v=refund-paired-1"></script>
+  <script src="refund-view.js?v=refund-paired-1"></script>
   <script src="return-center-variants.js?v=20261110-date-presets-1"></script>
   <script src="return-center.js?v=20261105-entry-options-2"></script>
   <script src="assistant-replica.js?v=20261109-card-heading-1"></script>

@@ -11,7 +11,7 @@ const app = fs.readFileSync(path.join(__dirname, '../app.js'), 'utf8');
 const start = app.indexOf('function trendValue(');
 const end = app.indexOf('const reasonMetricLabels', start);
 assert(start >= 0 && end > start, 'Actual trend functions must be present');
-const helpers = ['money', 'typeName', 'metricName', 'percentage', 'escapeHTML', 'isRateMetric', 'isReviewView'].map(name => {
+const helpers = ['money', 'typeName', 'metricName', 'percentage', 'escapeHTML', 'isRateMetric', 'isReviewView', 'isSideBySideView'].map(name => {
   const match = app.match(new RegExp('^const\\s+' + name + '\\s*=.*$', 'm'));
   assert(match, 'Actual chart helper must exist: ' + name);
   return match[0];
@@ -238,15 +238,18 @@ test('advice chart uses the resized canvas for tick, hit and pointer positions',
   assert.match(render(series, 'amount', 'review', undefined, 180).svg, /viewBox="0 0 1000 264"/);
 });
 
-test('split chart fits a narrow pane without dropping hover targets', () => {
+test('side-by-side charts fit a narrow pane without dropping hover targets', () => {
   const labels = Array.from({length: 24}, (_, hour) => String(hour).padStart(2, '0') + ':00');
-  const view = render(fixture(labels.map((_, hour) => hour), {labels, realtime: true}), 'count', 'split', undefined, 240, 302);
-  assert.match(view.svg, /viewBox="0 0 302 240"/);
-  assert.match(view.svg, />00:00<\/text>/);
-  assert.match(view.svg, />23:00<\/text>/);
-  assert(tags(view.svg, 'text').filter(tag => attribute(tag, 'text-anchor') === 'middle').length <= 5);
-  assert.equal(tags(view.svg, 'rect').filter(tag => attribute(tag, 'data-trend-index') !== undefined).length, 24);
-  assert.match(view.hover(23), /23:00/);
+  const series = fixture(labels.map((_, hour) => hour), {labels, realtime: true});
+  for (const mode of ['split', 'paired']) {
+    const view = render(series, 'count', mode, undefined, 240, 302);
+    assert.match(view.svg, /viewBox="0 0 302 240"/);
+    assert.match(view.svg, />00:00<\/text>/);
+    assert.match(view.svg, />23:00<\/text>/);
+    assert(tags(view.svg, 'text').filter(tag => attribute(tag, 'text-anchor') === 'middle').length <= 5);
+    assert.equal(tags(view.svg, 'rect').filter(tag => attribute(tag, 'data-trend-index') !== undefined).length, 24);
+    assert.match(view.hover(23), /23:00/);
+  }
 });
 
 test('review realtime shading stops at the last available hour', () => {

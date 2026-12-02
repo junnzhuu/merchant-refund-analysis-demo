@@ -5,7 +5,8 @@
     ['v0', '产品原型v0', 'v0'],
     ['review', '设计评审稿', '评审稿'],
     ['advice', '经营建议布点版本', '经营建议'],
-    ['split', '退款优化并排版', '退款优化并排']
+    ['split', '退款优化并排版', '退款优化并排'],
+    ['paired', '退款分析双栏版', '退款分析双栏']
   ];
   const STORAGE_KEY = 'refund-analysis-view';
   const validView = value => OPTIONS.some(([key]) => key === value);
@@ -27,14 +28,16 @@
     const definitions = document.getElementById('definitions');
     const aiSummary = document.getElementById('refundAiSummary');
     const aiAnalyze = document.getElementById('refundAiAnalyze');
+    const overview = document.getElementById('refundOverview');
     const optimization = document.getElementById('refundOptimization');
     const optimizationHome = document.createComment('refund optimization original location');
     optimization.before(optimizationHome);
     const trend = document.getElementById('refundTrendContent');
-    const trendHome = trend.parentElement;
     const splitLayout = document.getElementById('refundSplitLayout');
     const splitTrend = document.getElementById('refundSplitTrend');
-    const taskGrid = optimization.querySelector('.refund-advice-grid');
+    const tasks = optimization.querySelector('.refund-task-panel');
+    const insights = optimization.querySelector('.refund-insights');
+    const taskGrid = tasks.querySelector('.refund-advice-grid');
     const logisticsTask = taskGrid.querySelector('.refund-advice-logistics');
     const retentionTask = taskGrid.querySelector('.refund-advice-retention');
     const definitionClass = definitions?.className;
@@ -76,16 +79,22 @@
       }
     }
 
-    function arrangeOverview(split) {
-      splitLayout.hidden = !split;
-      if (split) {
-        splitTrend.append(trend);
-        splitLayout.append(optimization);
-      } else {
-        trendHome.append(trend);
+    function arrangeOverview(view) {
+      const paired = view === 'paired';
+      const sideBySide = paired || view === 'split';
+      splitLayout.hidden = !sideBySide;
+      (sideBySide ? splitTrend : overview).append(trend);
+      if (paired) {
+        splitLayout.prepend(overview, insights);
+        splitLayout.append(tasks);
         optimizationHome.after(optimization);
+      } else {
+        splitLayout.before(overview);
+        optimization.append(tasks, insights);
+        if (sideBySide) splitLayout.append(optimization);
+        else optimizationHome.after(optimization);
       }
-      taskGrid.prepend(split ? logisticsTask : retentionTask);
+      taskGrid.prepend(sideBySide ? logisticsTask : retentionTask);
     }
 
     function remember(value) {
@@ -103,12 +112,12 @@
         bridge.suspend();
         active = value;
         document.body.dataset.refundView = value;
-        const advice = value === 'advice' || value === 'split';
+        const advice = ['advice', 'split', 'paired'].includes(value);
         aiSummary.hidden = advice;
         aiAnalyze.hidden = !advice;
-        optimization.hidden = !advice;
+        optimization.hidden = !advice || value === 'paired';
         adaptSharedControls(value);
-        arrangeOverview(value === 'split');
+        arrangeOverview(value);
         const [, label, shortLabel] = option;
         toggle.querySelector('.refund-view-current').textContent = shortLabel;
         toggle.title = label + '，点击切换';
