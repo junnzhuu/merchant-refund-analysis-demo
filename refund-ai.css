@@ -97,6 +97,7 @@ dialog.refund-ai-drawer::backdrop { background: rgb(20 21 26 / 48%); }
 .refund-ai-drawer .rai-short-report > .rai-view { margin-top: 20px; }
 .refund-ai-drawer .rai-diagnosis-report .rai-table-scroll { margin-top: var(--dw-space-8); }
 .refund-ai-drawer .rai-diagnosis-table { min-width: 0; table-layout: auto; }
+.refund-ai-drawer .refund-top-diagnosis-report .rai-diagnosis-table td:first-child { white-space: nowrap; }
 .refund-ai-drawer .rai-diagnosis-steps {
   margin: 0;
   padding-inline-start: var(--dw-space-20);

@@ -82,7 +82,7 @@
       prompt: '帮我分析近30天的退款情况',
       followUp: '可先导出退款金额最高的羽绒服款式各 SKU 的支付单量、成功退款记录和原因。同时用子订单号核对履约取消中实际退款的订单，再比较跑鞋各尺码的两期退款率。'
     });
-    template.innerHTML = `<article class="rai-report rai-short-report rai-diagnosis-report">
+    template.innerHTML = `<article class="rai-report rai-short-report rai-diagnosis-report refund-top-diagnosis-report">
       <h3>全店退款概况</h3>
       <p>${overview}</p>
       <p class="rai-table-note">全店示例 · 本期 ${report.period} · 对比期 ${report.previousPeriod}</p>
