@@ -306,8 +306,132 @@ body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-vie
 
 .refund-insight-link:hover { text-decoration: underline; }
 
+.refund-top-diagnosis {
+  margin-bottom: var(--dw-business-module-gap);
+  padding: 10px 20px;
+  border-radius: var(--dw-radius-sm);
+  background: linear-gradient(95deg, #effaf9, #fbfdfd 85%);
+  color: var(--dw-color-text-secondary);
+}
+
+.refund-top-diagnosis-head,
+.refund-top-diagnosis-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.refund-top-diagnosis-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #07565b;
+}
+
+.refund-top-diagnosis-head > span { font-size: var(--dw-font-body-sm-size); }
+
+.refund-top-diagnosis-body {
+  position: relative;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.refund-top-diagnosis-lead,
+.refund-top-diagnosis [data-diagnosis-loading] p { margin: 0; }
+
+.refund-top-diagnosis-suggestions {
+  margin: 2px 0 0;
+  padding-inline-start: 21px;
+}
+
+.refund-top-diagnosis strong,
+.refund-top-diagnosis-suggestions li::marker { color: #07565b; }
+
+.refund-top-diagnosis [data-diagnosis-typing],
+.refund-top-diagnosis [data-diagnosis-loading] { position: absolute; inset: 0; display: none; }
+
+.refund-top-diagnosis[data-state="typing"] [data-diagnosis-typing],
+.refund-top-diagnosis[data-state="loading"] [data-diagnosis-loading] { display: block; }
+
+.refund-top-diagnosis:not([data-state="done"]) :is([data-diagnosis-copy], [data-diagnosis-actions]) {
+  visibility: hidden;
+}
+
+.refund-diagnosis-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dw-color-text-secondary);
+  font-size: var(--dw-font-body-sm-size);
+}
+
+.refund-diagnosis-spinner {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid #d4eeee;
+  border-top-color: #0a9796;
+  border-radius: 50%;
+  animation: refund-diagnosis-spin .8s linear infinite;
+}
+
+.refund-diagnosis-cursor {
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-inline-start: 3px;
+  vertical-align: text-bottom;
+  background: #0a9796;
+  animation: refund-diagnosis-blink .9s steps(1) infinite;
+}
+
+@keyframes refund-diagnosis-spin { to { transform: rotate(360deg); } }
+@keyframes refund-diagnosis-blink { 50% { opacity: 0; } }
+
+.refund-top-diagnosis-actions {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #dcece9;
+}
+
+.refund-diagnosis-feedback { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.refund-top-diagnosis-actions button {
+  min-height: 26px;
+  padding: 2px 10px;
+  border: 1px solid #d6e5e4;
+  border-radius: var(--dw-radius-sm);
+  background: #fff;
+  color: var(--dw-color-text-secondary);
+  font-size: var(--dw-font-body-sm-size);
+}
+
+.refund-diagnosis-feedback button:hover,
+.refund-diagnosis-feedback button[aria-pressed="true"] {
+  border-color: #86c7c2;
+  background: #e6f7f5;
+  color: #07565b;
+}
+
+.refund-top-diagnosis-actions .refund-diagnosis-deep {
+  border-color: #007c7c;
+  background: #007c7c;
+  color: #fff;
+  font-weight: 600;
+}
+
+.refund-top-diagnosis-actions .refund-diagnosis-deep:hover { background: #006b6b; }
+
+@media (prefers-reduced-motion: reduce) {
+  .refund-diagnosis-spinner, .refund-diagnosis-cursor { animation: none; }
+}
+
 .refund-split-only { display: none; }
-:is([data-refund-view="split"], [data-refund-view="paired"]) .refund-split-only { display: block; }
+:is([data-refund-view="split"], [data-refund-view="paired"], [data-refund-view="topDiagnosis"]) .refund-split-only { display: block; }
 
 .refund-split-layout {
   display: grid;
@@ -423,37 +547,37 @@ body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-vie
   .refund-split-layout .refund-advice-actions :is(.refund-advice-action, .refund-advice-action-group) { min-height: 26px; }
   .refund-split-layout .refund-advice-action { padding-block: 2px; }
 
-  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"], [data-refund-view="paired"]) #refundAnalysisPage .page-title {
+  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"], [data-refund-view="paired"], [data-refund-view="topDiagnosis"]) #refundAnalysisPage .page-title {
     margin-bottom: var(--dw-space-12);
   }
 
-  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"], [data-refund-view="paired"]) #refundAnalysisPage .filters {
+  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"], [data-refund-view="paired"], [data-refund-view="topDiagnosis"]) #refundAnalysisPage .filters {
     min-height: 64px;
     padding-block: var(--dw-space-16);
     margin-bottom: var(--dw-space-12);
   }
 
-  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"]) .overview {
+  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"], [data-refund-view="topDiagnosis"]) .overview {
     padding-block: var(--dw-space-16);
     margin-bottom: var(--dw-space-12);
   }
 
-  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"]) :is(.metric-grid, .metric-content, .metric-rates) {
+  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"], [data-refund-view="topDiagnosis"]) :is(.metric-grid, .metric-content, .metric-rates) {
     margin-top: var(--dw-space-12);
   }
 
-  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"]) .metric-card:not(.with-rate) { min-height: 142px; }
-  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"]) .metric-card.with-rate { min-height: 230px; }
+  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"], [data-refund-view="topDiagnosis"]) .metric-card:not(.with-rate) { min-height: 142px; }
+  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"], [data-refund-view="topDiagnosis"]) .metric-card.with-rate { min-height: 230px; }
 
-  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"]) .metric-cell {
+  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"], [data-refund-view="topDiagnosis"]) .metric-cell {
     height: 80px;
     padding-block: var(--dw-space-4);
     gap: var(--dw-space-2);
   }
 
-  body[data-demo-page="analysis"][data-refund-view="split"] .overview { padding-block: 12px; }
-  body[data-demo-page="analysis"][data-refund-view="split"] :is(.metric-grid, .metric-content, .metric-rates) { margin-top: 8px; }
-  body[data-demo-page="analysis"][data-refund-view="split"] .metric-card.with-rate { min-height: 222px; }
+  body[data-demo-page="analysis"]:is([data-refund-view="split"], [data-refund-view="topDiagnosis"]) .overview { padding-block: 12px; }
+  body[data-demo-page="analysis"]:is([data-refund-view="split"], [data-refund-view="topDiagnosis"]) :is(.metric-grid, .metric-content, .metric-rates) { margin-top: 8px; }
+  body[data-demo-page="analysis"]:is([data-refund-view="split"], [data-refund-view="topDiagnosis"]) .metric-card.with-rate { min-height: 222px; }
 
   body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"]) .chart-head {
     min-height: 28px;
@@ -518,7 +642,7 @@ body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-vie
 }
 
 @media (max-width: 760px) {
-  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"], [data-refund-view="paired"]) .product-controls { flex-wrap: wrap; }
+  body[data-demo-page="analysis"]:is([data-refund-view="advice"], [data-refund-view="split"], [data-refund-view="paired"], [data-refund-view="topDiagnosis"]) .product-controls { flex-wrap: wrap; }
 }
 
 @media (max-width: 599px) {

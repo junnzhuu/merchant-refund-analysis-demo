@@ -6,7 +6,8 @@
     ['review', '设计评审稿', '评审稿'],
     ['advice', '经营建议布点版本', '经营建议'],
     ['split', '退款优化并排版', '退款优化并排'],
-    ['paired', '退款分析双栏版', '退款分析双栏']
+    ['paired', '退款分析双栏版', '退款分析双栏'],
+    ['topDiagnosis', 'AI 诊断前置版', 'AI 诊断前置']
   ];
   const STORAGE_KEY = 'refund-analysis-view';
   const validView = value => OPTIONS.some(([key]) => key === value);
@@ -28,6 +29,10 @@
     const definitions = document.getElementById('definitions');
     const aiSummary = document.getElementById('refundAiSummary');
     const aiAnalyze = document.getElementById('refundAiAnalyze');
+    const topDiagnosis = global.RefundTopDiagnosisDemo.mount({
+      root: document.getElementById('refundTopDiagnosis'),
+      reportTemplate: document.getElementById('refundTopDiagnosisReport')
+    });
     const overview = document.getElementById('refundOverview');
     const optimization = document.getElementById('refundOptimization');
     const optimizationHome = document.createComment('refund optimization original location');
@@ -81,11 +86,16 @@
 
     function arrangeOverview(view) {
       const paired = view === 'paired';
-      const sideBySide = paired || view === 'split';
+      const diagnosisFirst = view === 'topDiagnosis';
+      const sideBySide = paired || diagnosisFirst || view === 'split';
       splitLayout.hidden = !sideBySide;
       (sideBySide ? splitTrend : overview).append(trend);
-      if (paired) {
-        splitLayout.prepend(overview, insights);
+      if (paired || diagnosisFirst) {
+        if (paired) splitLayout.prepend(overview, insights);
+        else {
+          splitLayout.before(overview);
+          optimization.append(insights);
+        }
         splitLayout.append(tasks);
         optimizationHome.after(optimization);
       } else {
@@ -113,11 +123,12 @@
         active = value;
         document.body.dataset.refundView = value;
         const showAdvicePanel = value === 'advice' || value === 'split';
-        aiSummary.hidden = showAdvicePanel || value === 'paired';
+        aiSummary.hidden = showAdvicePanel || value === 'paired' || value === 'topDiagnosis';
         aiAnalyze.hidden = !showAdvicePanel;
         optimization.hidden = !showAdvicePanel;
         adaptSharedControls(value);
         arrangeOverview(value);
+        syncRoute();
         const [, label, shortLabel] = option;
         toggle.querySelector('.refund-view-current').textContent = shortLabel;
         toggle.title = label + '，点击切换';
@@ -139,6 +150,7 @@
     function syncRoute() {
       picker.hidden = !isAnalysisRoute();
       if (picker.hidden) closeMenu();
+      topDiagnosis.setActive(!picker.hidden && active === 'topDiagnosis');
     }
 
     toggle.addEventListener('click', () => menu.hidden ? openMenu() : closeMenu());
@@ -182,8 +194,6 @@
     const initial = validView(parameter) ? parameter : validView(stored) ? stored : 'v0';
     setView(initial, false);
     try { global.sessionStorage.setItem(STORAGE_KEY, initial); } catch (_) { /* Selection works without storage. */ }
-    syncRoute();
-
     mounted = {
       setView,
       getView: () => active,

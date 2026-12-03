@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="return-center-variants.css?v=20261105-entry-options-2">
   <link rel="stylesheet" href="assistant-replica.css?v=20261109-card-heading-1">
   <link rel="stylesheet" href="refund-review.css?v=refund-split-1">
-  <link rel="stylesheet" href="refund-advice.css?v=refund-paired-1">
+  <link rel="stylesheet" href="refund-advice.css?v=refund-top-diagnosis-1">
   <link rel="stylesheet" href="refund-view.css?v=20261109-review-1">
   <link rel="stylesheet" href="home-page.css?v=home-dashboard-3">
   <link rel="stylesheet" href="home-metrics.css?v=home-dashboard-2">
@@ -102,6 +102,27 @@
   <div class="rc-portal-floats" id="returnCenterFloats" hidden><img class="rc-float-mascot" src="https://cdn.poizon.com/node-common/15032c3c-92f8-c4d6-56fa-7347a1847a56-1024-1024.png" alt=""><button type="button" data-return-ai aria-label="AI退款分析助手"><img src="https://cdn.dewu.com/node-common/a24219e1-0186-bdaf-ed63-520d2c4a6855-80-80.png" alt="AI"></button><button type="button" data-return-support><img src="https://cdn.dewu.com/node-common/6f2606cb-fc3b-a481-da9b-813ff5e6265d-60-60.png" alt="">客服</button></div>
   <main id="refundAnalysisPage">
     <div class="page-title"><div><div class="breadcrumb">数据中心 <b>/</b> 交易分析 <b>/</b> <span aria-current="page">退款分析</span></div><h1>退款分析</h1></div><div id="refundHeadingActions"><button type="button" class="btn" id="returnToAfterSales" hidden>返回售后</button></div></div>
+    <section class="refund-top-diagnosis" id="refundTopDiagnosis" aria-labelledby="refundTopDiagnosisTitle" hidden>
+      <header class="refund-top-diagnosis-head">
+        <h2 id="refundTopDiagnosisTitle"><img src="assets/refund-review/ai.svg" width="16" height="16" alt="">AI退款诊断</h2>
+        <span data-diagnosis-period></span>
+      </header>
+      <div class="refund-top-diagnosis-body">
+        <div data-diagnosis-copy></div>
+        <div data-diagnosis-typing aria-hidden="true"></div>
+        <div data-diagnosis-loading role="status">
+          <p>正在为您生成退款诊断<span class="refund-diagnosis-cursor" aria-hidden="true"></span></p>
+          <p class="refund-diagnosis-progress"><span class="refund-diagnosis-spinner" aria-hidden="true"></span><span data-diagnosis-status></span></p>
+        </div>
+      </div>
+      <div class="refund-top-diagnosis-actions" data-diagnosis-actions inert>
+        <div class="refund-diagnosis-feedback" role="group" aria-label="诊断反馈">
+          <button type="button" data-diagnosis-feedback="useful" aria-pressed="false"><span aria-hidden="true">👍</span> 有用</button>
+          <button type="button" data-diagnosis-feedback="notUseful" aria-pressed="false"><span aria-hidden="true">👎</span> 没用</button>
+        </div>
+        <button type="button" class="refund-diagnosis-deep" data-refund-insight="refundTopDiagnosisReport" aria-haspopup="dialog" aria-controls="refundAiDrawer">深度分析 <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
     <section class="panel filters" aria-label="筛选条件">
       <div class="filter-scroll"><div class="filter-line">
         <label class="sr-only" for="basis">统计口径</label><select id="basis"><option value="pay" selected>按支付时间口径</option><option value="refund">按退款时间口径</option></select>
@@ -592,13 +613,15 @@
       </ol>
     </article>
   </template>
+  <template id="refundTopDiagnosisReport"></template>
   <div class="toast" id="toast" role="status"></div>
   <script src="refund-model.js?v=product-search-match-1"></script>
   <script src="metric-definitions.js?v=core-tooltip-copy-2"></script>
   <script src="date-picker.js?v=20261110-date-presets-1"></script>
   <script src="refund-export.js?v=20261112-refund-stages-1"></script>
-  <script src="app.js?v=refund-paired-1"></script>
-  <script src="refund-view.js?v=refund-paired-2"></script>
+  <script src="app.js?v=refund-top-diagnosis-1"></script>
+  <script src="refund-top-diagnosis.js?v=refund-top-diagnosis-1"></script>
+  <script src="refund-view.js?v=refund-top-diagnosis-1"></script>
   <script src="return-center-variants.js?v=20261110-date-presets-1"></script>
   <script src="return-center.js?v=20261105-entry-options-2"></script>
   <script src="assistant-replica.js?v=20261109-card-heading-1"></script>

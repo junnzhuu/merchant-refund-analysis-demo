@@ -18,8 +18,8 @@ function queryFor(start,end){const signature=JSON.stringify([state.basis,state.p
 function rowsFor(start,end){return queryFor(start,end).refunds}
 function currentRows(){return rowsFor(...range())}
 function byGroup(rows,fn){const map=new Map();for(const r of uniqueRecords(rows)){const key=fn(r);if(!map.has(key))map.set(key,[]);map.get(key).push(r)}return[...map].map(([key,items])=>({key,items,amount:total(items),count:count(items)}))}
-const isReviewView=()=>['review','advice','split','paired'].includes(document.body.dataset.refundView);
-const isSideBySideView=()=>['split','paired'].includes(document.body.dataset.refundView);
+const isReviewView=()=>['review','advice','split','paired','topDiagnosis'].includes(document.body.dataset.refundView);
+const isSideBySideView=()=>['split','paired','topDiagnosis'].includes(document.body.dataset.refundView);
 function changeText(value,previous,complete=true){
  const c=M.change(value,previous,complete),review=isReviewView();
  const arrow=review&&c.value!==null&&c.value!==0?`<span class="change-arrow"><img src="assets/refund-review/${c.value>0?'up':'down'}.svg" width="10" height="10" alt="${c.value>0?'上升':'下降'}"></span>`:'';

@@ -241,7 +241,7 @@ test('advice chart uses the resized canvas for tick, hit and pointer positions',
 test('side-by-side charts fit a narrow pane without dropping hover targets', () => {
   const labels = Array.from({length: 24}, (_, hour) => String(hour).padStart(2, '0') + ':00');
   const series = fixture(labels.map((_, hour) => hour), {labels, realtime: true});
-  for (const mode of ['split', 'paired']) {
+  for (const mode of ['split', 'paired', 'topDiagnosis']) {
     const view = render(series, 'count', mode, undefined, 240, 302);
     assert.match(view.svg, /viewBox="0 0 302 240"/);
     assert.match(view.svg, />00:00<\/text>/);
