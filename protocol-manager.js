@@ -72,11 +72,13 @@
   }
 
   function mount({ root, notify = function () {} }) {
-    let records = SEED.map(record => ({ ...record, reasons: [], excludedFromActivity: false }));
-    let scene = 'before';
+    const requestedScene = new URLSearchParams(location.search).get('protocolScene');
+    const initialScene = requestedScene === 'during' ? 'after' : requestedScene;
+    let scene = Object.hasOwn(SCENES, initialScene) ? initialScene : 'before';
     const firstAfterDate = SCENES.after.time.slice(0, 10);
     const deadlineDate = SIGNING_DEADLINE.slice(0, 10);
     let afterDate = firstAfterDate;
+    let records = createDemoRecords('signed');
     let filters = { name: '', type: '', status: '', start: '', end: '', limit: '' };
     let page = 1;
     let activeRecord = null;
@@ -109,10 +111,6 @@
         });
       }
     } catch (_) { /* Storage is optional for this browser-local prototype. */ }
-    const requestedScene = new URLSearchParams(location.search).get('protocolScene');
-    if (Object.hasOwn(SCENES, requestedScene)) scene = requestedScene;
-    else if (requestedScene === 'during') scene = 'after';
-
     root.innerHTML = `
       <div class="pm-page">
         <h1 class="pm-page-title">商家信息</h1>
@@ -148,10 +146,13 @@
             </div>
             <p class="pm-exit-secondary-copy" hidden></p>
           </div>
-          <p class="pm-exit-quota-warning" hidden></p>
           <label class="pm-exit-confirmation" hidden><input type="checkbox">我已了解退出影响</label>
         </div>
-        <footer class="pm-dialog-footer"><button type="button" class="pm-button" data-pm-close>暂不退出</button><button type="button" class="pm-button pm-button-primary" data-pm-confirm-exit disabled>确认退出</button></footer>
+        <footer class="pm-dialog-footer">
+          <p class="pm-exit-quota-warning" hidden></p>
+          <button type="button" class="pm-button" data-pm-close>暂不退出</button>
+          <button type="button" class="pm-button pm-button-primary" data-pm-confirm-exit disabled>确认退出</button>
+        </footer>
       </dialog>
       <dialog class="pm-dialog pm-view-dialog" aria-labelledby="pmViewTitle">
         <header class="pm-dialog-header"><h2 id="pmViewTitle">协议详情</h2><button type="button" class="pm-dialog-close" data-pm-close aria-label="关闭协议详情">×</button></header>
@@ -186,6 +187,20 @@
     const nextDayButton = demoPanel.querySelector('[data-pm-next-day]');
     const demoDate = demoPanel.querySelector('.pm-demo-date');
     const quotaNote = demoPanel.querySelector('.pm-demo-quota-note');
+
+    function createDemoRecords(status) {
+      const signedToday = scene === 'after' && status === 'signed';
+      const demoConfirmedAt = signedToday ? `${afterDate} 09:50` : null;
+      return SEED.map(record => ({
+        ...record,
+        status,
+        confirmedAt: status === 'signed' ? (demoConfirmedAt ?? record.confirmedAt) : '',
+        exitedAt: '',
+        reasons: [],
+        excludedFromActivity: false,
+        dailyActions: signedToday ? { sign: afterDate } : {}
+      }));
+    }
 
     function persist() {
       try {
@@ -246,13 +261,10 @@
         const actionType = signed ? 'exit' : 'sign';
         const quotaReached = hasUsedQuota(record, actionType);
         let action;
-        if (blocked || (signed && quotaReached)) {
+        if (blocked || quotaReached) {
           const tooltipId = `pmActionBlocked-${record.id}`;
           const tooltip = blocked ? RESIGN_BLOCKED_COPY : quotaHint(actionType);
           action = `<span class="pm-action-blocked" role="group" tabindex="0" aria-label="${ACTION_LABELS[actionType]}不可用" aria-describedby="${tooltipId}"><button type="button" class="pm-link" disabled>${ACTION_LABELS[actionType]}</button><span class="pm-action-tooltip" id="${tooltipId}" role="tooltip">${tooltip}</span></span>`;
-        } else if (quotaReached) {
-          const hintId = `pmQuota-${record.id}`;
-          action = `<button type="button" class="pm-link" aria-describedby="${hintId}" disabled>${ACTION_LABELS[actionType]}</button><span class="pm-quota-hint" id="${hintId}" tabindex="-1">${quotaHint(actionType)}</span>`;
         } else {
           action = `<button type="button" class="pm-link" data-pm-action="${actionType}" data-protocol-id="${record.id}">${ACTION_LABELS[actionType]}</button>`;
         }
@@ -449,7 +461,7 @@
       closeJump();
     });
     function focusRecord(recordId) {
-      const target = tbody.querySelector(`[data-protocol-id="${recordId}"] :is([data-pm-action="view"], [data-pm-action="sign"], .pm-quota-hint)`);
+      const target = tbody.querySelector(`[data-protocol-id="${recordId}"] :is([data-pm-action="view"], [data-pm-action="sign"], .pm-action-blocked)`);
       if (target) target.focus();
       else form.elements.name.focus();
     }
@@ -524,7 +536,7 @@
       closeDialogs(false);
       const status = button.dataset.pmReset;
       afterDate = firstAfterDate;
-      records = SEED.map(record => ({ ...record, status, reasons: [], exitedAt: '', confirmedAt: status === 'signed' ? record.confirmedAt : '', excludedFromActivity: false }));
+      records = createDemoRecords(status);
       filters = { name: '', type: '', status: '', start: '', end: '', limit: '' };
       form.reset();
       page = 1;
