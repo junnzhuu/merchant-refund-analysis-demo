@@ -396,6 +396,8 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
 #protocolManagerRoot .pm-table th:nth-child(5) { width: 12%; }
 #protocolManagerRoot .pm-table th:nth-child(6) { width: 18.8%; }
 #protocolManagerRoot .pm-table th:nth-child(7) { width: 6.9%; }
+#protocolManagerRoot .pm-table:has(.pm-quota-hint) th:nth-child(6) { width: 12%; }
+#protocolManagerRoot .pm-table:has(.pm-quota-hint) th:last-child { width: 13.6%; }
 
 #protocolManagerRoot .pm-table .pm-empty,
 #protocolManagerRoot .pm-table td[colspan] {
@@ -426,6 +428,16 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
   align-items: flex-start;
   gap: 8px;
   padding-left: 16px;
+}
+
+#protocolManagerRoot .pm-row-actions .pm-quota-hint {
+  align-self: stretch;
+  margin: -4px 0 0;
+  color: #666676;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 #protocolManagerRoot :is(.pm-link, .pm-exit-copy a) {
@@ -756,12 +768,13 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
 }
 
 #protocolManagerRoot .pm-exit-quota-warning {
-  margin: 0 auto 0 0;
+  margin: 12px 0 0;
   color: #9a590d;
   font-size: 13px;
   line-height: 20px;
-  text-align: left;
 }
+
+#protocolManagerRoot .pm-exit-quota-warning:not([hidden]) + .pm-exit-confirmation { margin-top: 8px; }
 
 #protocolManagerRoot .pm-exit-confirmation input {
   flex: none;
@@ -771,7 +784,6 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
 }
 
 #protocolManagerRoot .pm-exit-dialog .pm-dialog-footer {
-  flex-wrap: wrap;
   min-height: 0;
   padding: 8px 23px 15px;
   border-top: 0;
@@ -1006,8 +1018,4 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
     inset-block-start: 28px;
     max-height: calc(100dvh - 52px);
   }
-}
-
-@media (max-width: 480px) {
-  #protocolManagerRoot .pm-exit-quota-warning { flex-basis: 100%; }
 }
