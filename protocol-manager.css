@@ -767,7 +767,10 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
   cursor: pointer;
 }
 
-#protocolManagerRoot .pm-exit-quota-warning { color: #9a590d; }
+#protocolManagerRoot .pm-exit-quota-warning:not([hidden]) {
+  display: block;
+  color: #9a590d;
+}
 
 #protocolManagerRoot .pm-exit-confirmation input {
   flex: none;
