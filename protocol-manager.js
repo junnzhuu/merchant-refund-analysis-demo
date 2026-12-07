@@ -241,11 +241,13 @@
           ? `<button type="button" class="pm-link" data-pm-action="view" data-protocol-id="${record.id}">查看</button>`
           : '';
         const actionType = signed ? 'exit' : 'sign';
+        const quotaReached = hasUsedQuota(record, actionType);
         let action;
-        if (blocked) {
-          const tooltipId = `pmResignBlocked-${record.id}`;
-          action = `<span class="pm-sign-blocked" role="group" tabindex="0" aria-label="签署协议不可用" aria-describedby="${tooltipId}"><button type="button" class="pm-link" disabled>签署协议</button><span class="pm-sign-tooltip" id="${tooltipId}" role="tooltip">${RESIGN_BLOCKED_COPY}</span></span>`;
-        } else if (hasUsedQuota(record, actionType)) {
+        if (blocked || (signed && quotaReached)) {
+          const tooltipId = `pmActionBlocked-${record.id}`;
+          const tooltip = blocked ? RESIGN_BLOCKED_COPY : quotaHint(actionType);
+          action = `<span class="pm-action-blocked" role="group" tabindex="0" aria-label="${ACTION_LABELS[actionType]}不可用" aria-describedby="${tooltipId}"><button type="button" class="pm-link" disabled>${ACTION_LABELS[actionType]}</button><span class="pm-action-tooltip" id="${tooltipId}" role="tooltip">${tooltip}</span></span>`;
+        } else if (quotaReached) {
           const hintId = `pmQuota-${record.id}`;
           action = `<button type="button" class="pm-link" aria-describedby="${hintId}" disabled>${ACTION_LABELS[actionType]}</button><span class="pm-quota-hint" id="${hintId}" tabindex="-1">${quotaHint(actionType)}</span>`;
         } else {

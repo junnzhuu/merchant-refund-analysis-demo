@@ -456,7 +456,7 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
   text-decoration: underline;
 }
 
-#protocolManagerRoot .pm-sign-blocked {
+#protocolManagerRoot .pm-action-blocked {
   position: relative;
   display: inline-flex;
   cursor: not-allowed;
@@ -467,11 +467,11 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
   cursor: not-allowed;
 }
 
-#protocolManagerRoot .pm-sign-blocked .pm-link {
+#protocolManagerRoot .pm-action-blocked .pm-link {
   pointer-events: none;
 }
 
-#protocolManagerRoot .pm-sign-tooltip {
+#protocolManagerRoot .pm-action-tooltip {
   position: absolute;
   z-index: 2;
   top: 50%;
@@ -489,7 +489,7 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
   pointer-events: none;
 }
 
-#protocolManagerRoot .pm-sign-blocked:is(:hover, :focus-visible) .pm-sign-tooltip {
+#protocolManagerRoot .pm-action-blocked:is(:hover, :focus-visible) .pm-action-tooltip {
   visibility: visible;
 }
 
