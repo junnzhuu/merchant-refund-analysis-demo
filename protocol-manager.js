@@ -144,11 +144,10 @@
           <div class="pm-exit-copy">
             <div class="pm-exit-warning">
               <span class="pm-exit-warning-icon" aria-hidden="true">!</span>
-              <p class="pm-exit-main-copy">${DEFAULT_EXIT_COPY}</p>
+              <p class="pm-exit-main-copy"><span class="pm-exit-main-message">${DEFAULT_EXIT_COPY}</span><span class="pm-exit-quota-warning" hidden></span></p>
             </div>
             <p class="pm-exit-secondary-copy" hidden></p>
           </div>
-          <p class="pm-exit-quota-warning" hidden></p>
           <label class="pm-exit-confirmation" hidden><input type="checkbox">我已了解退出影响</label>
         </div>
         <footer class="pm-dialog-footer"><button type="button" class="pm-button" data-pm-close>暂不退出</button><button type="button" class="pm-button pm-button-primary" data-pm-confirm-exit disabled>确认退出</button></footer>
@@ -173,7 +172,7 @@
     const reasonMenu = root.querySelector('#pmReasonMenu');
     const exitAgreementName = exitDialog.querySelector('.pm-exit-agreement-name');
     const exitBody = exitDialog.querySelector('.pm-dialog-body');
-    const exitMainCopy = exitDialog.querySelector('.pm-exit-main-copy');
+    const exitMainMessage = exitDialog.querySelector('.pm-exit-main-message');
     const exitSecondaryCopy = exitDialog.querySelector('.pm-exit-secondary-copy');
     const exitQuotaWarning = exitDialog.querySelector('.pm-exit-quota-warning');
     const exitConfirmation = exitDialog.querySelector('.pm-exit-confirmation');
@@ -306,11 +305,11 @@
       const copy = EXIT_COPY[scene === 'before' ? 'before' : 'after'][key];
       exitSecondaryCopy.hidden = !copy;
       if (!copy) {
-        exitMainCopy.textContent = DEFAULT_EXIT_COPY;
+        exitMainMessage.textContent = DEFAULT_EXIT_COPY;
         exitSecondaryCopy.textContent = '';
         return;
       }
-      exitMainCopy.innerHTML = copy.main;
+      exitMainMessage.innerHTML = copy.main;
       exitSecondaryCopy.innerHTML = copy.secondary;
     }
 
@@ -321,7 +320,7 @@
       opener = target;
       exitAgreementName.textContent = record.name;
       exitQuotaWarning.hidden = record.excludedFromActivity || !hasUsedQuota(record, 'sign');
-      exitQuotaWarning.textContent = afterDate < deadlineDate ? '退出后，今天无法再次签署该协议。' : '退出后，无法在签署截止前再次签署该协议。';
+      exitQuotaWarning.textContent = afterDate < deadlineDate ? '退出后，当日无法再次签署该协议。' : '退出后，无法在签署截止前再次签署该协议。';
       reasonMenu.innerHTML = allowedReasons(record).map(reason => `<label class="pm-reason-option"><input type="checkbox" value="${reason}"><span>${REASONS[reason]}</span></label>`).join('');
       updateExitCopy();
       exitDialog.showModal();

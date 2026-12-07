@@ -767,14 +767,7 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
   cursor: pointer;
 }
 
-#protocolManagerRoot .pm-exit-quota-warning {
-  margin: 12px 0 0;
-  color: #9a590d;
-  font-size: 13px;
-  line-height: 20px;
-}
-
-#protocolManagerRoot .pm-exit-quota-warning:not([hidden]) + .pm-exit-confirmation { margin-top: 8px; }
+#protocolManagerRoot .pm-exit-quota-warning { color: #9a590d; }
 
 #protocolManagerRoot .pm-exit-confirmation input {
   flex: none;
