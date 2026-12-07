@@ -10,7 +10,10 @@
   };
   const REASONS = { warehouse: '仓库打烊', transport: '运输打烊', customer: '客服打烊', aftersales: '售后打烊' };
   const ACTION_LABELS = { sign: '签署协议', exit: '退出协议' };
-  const QUOTA_HINTS = { sign: '今日签署次数已用完', exit: '今日退出次数已用完' };
+  const QUOTA_HINTS = {
+    sign: { lastDay: '今日签署次数已用完。', canRetry: '今日签署次数已用完，请明日再试。' },
+    exit: { lastDay: '单日只可退出协议一次。', canRetry: '单日只可退出协议一次，如需退出请明日再试' }
+  };
   const SEED = [
     { id: 'spring-2027-direct', kind: 'direct', name: '2027年春节不打烊服务协议-直发履约', createdAt: '2026-12-22 10:00', confirmedAt: '2026-12-22 10:08', status: 'signed', reasons: [] },
     { id: 'spring-2027-aftersales', kind: 'aftersales', name: '2027年春节不打烊服务协议-售后履约', createdAt: '2026-12-22 10:00', confirmedAt: '2026-12-22 10:08', status: 'signed', reasons: [] },
@@ -206,7 +209,7 @@
     }
 
     function quotaHint(action) {
-      return QUOTA_HINTS[action] + (afterDate < deadlineDate ? '，请明日再试。' : '。');
+      return QUOTA_HINTS[action][afterDate < deadlineDate ? 'canRetry' : 'lastDay'];
     }
 
     function recordDailyAction(record, action) {
