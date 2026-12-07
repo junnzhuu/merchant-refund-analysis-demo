@@ -428,6 +428,16 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
   padding-left: 16px;
 }
 
+#protocolManagerRoot .pm-row-actions .pm-quota-hint {
+  align-self: stretch;
+  margin: -4px 0 0;
+  color: #666676;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 #protocolManagerRoot :is(.pm-link, .pm-exit-copy a) {
   padding: 0;
   border: 0;
@@ -450,8 +460,12 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
   cursor: not-allowed;
 }
 
-#protocolManagerRoot .pm-sign-blocked .pm-link {
+#protocolManagerRoot .pm-link:disabled {
   color: #a9a9b9;
+  cursor: not-allowed;
+}
+
+#protocolManagerRoot .pm-sign-blocked .pm-link {
   pointer-events: none;
 }
 
@@ -751,6 +765,15 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
   cursor: pointer;
 }
 
+#protocolManagerRoot .pm-exit-quota-warning {
+  margin: 12px 0 0;
+  color: #9a590d;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+#protocolManagerRoot .pm-exit-quota-warning:not([hidden]) + .pm-exit-confirmation { margin-top: 8px; }
+
 #protocolManagerRoot .pm-exit-confirmation input {
   flex: none;
   width: 16px;
@@ -904,7 +927,9 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
   right: 0;
   bottom: calc(100% + 8px);
   width: min(320px, calc(100vw - 32px));
+  max-height: calc(100dvh - 76px);
   padding: 14px;
+  overflow-y: auto;
   border: 1px solid #e1e1e9;
   border-radius: 3px;
   background: white;
@@ -937,7 +962,12 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
 }
 
 #protocolManagerRoot .pm-demo-note:last-child { margin-bottom: 0; }
-#protocolManagerRoot .pm-demo-reset .pm-button { height: 29px; padding-inline: 9px; font-size: 12px; }
+#protocolManagerRoot .pm-demo-date { font-variant-numeric: tabular-nums; }
+#protocolManagerRoot :is(.pm-demo-reset .pm-button, .pm-demo-panel .pm-demo-next-day) {
+  height: 29px;
+  padding-inline: 9px;
+  font-size: 12px;
+}
 
 @media (max-width: 1420px) {
   #protocolManagerRoot .pm-filters { column-gap: 14px; }

@@ -9,6 +9,8 @@
     expired: { label: '签署有效期已过', time: '2027-02-09 10:00' }
   };
   const REASONS = { warehouse: '仓库打烊', transport: '运输打烊', customer: '客服打烊', aftersales: '售后打烊' };
+  const ACTION_LABELS = { sign: '签署协议', exit: '退出协议' };
+  const QUOTA_HINTS = { sign: '今日签署次数已用完', exit: '今日退出次数已用完' };
   const SEED = [
     { id: 'spring-2027-direct', kind: 'direct', name: '2027年春节不打烊服务协议-直发履约', createdAt: '2026-12-22 10:00', confirmedAt: '2026-12-22 10:08', status: 'signed', reasons: [] },
     { id: 'spring-2027-aftersales', kind: 'aftersales', name: '2027年春节不打烊服务协议-售后履约', createdAt: '2026-12-22 10:00', confirmedAt: '2026-12-22 10:08', status: 'signed', reasons: [] },
@@ -69,6 +71,9 @@
   function mount({ root, notify = function () {} }) {
     let records = SEED.map(record => ({ ...record, reasons: [], excludedFromActivity: false }));
     let scene = 'before';
+    const firstAfterDate = SCENES.after.time.slice(0, 10);
+    const deadlineDate = SIGNING_DEADLINE.slice(0, 10);
+    let afterDate = firstAfterDate;
     let filters = { name: '', type: '', status: '', start: '', end: '', limit: '' };
     let page = 1;
     let activeRecord = null;
@@ -81,14 +86,20 @@
     try {
       const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null');
       if (saved && saved.version === 1 && Array.isArray(saved.records)) {
+        if (typeof saved.afterDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(saved.afterDate) && saved.afterDate >= firstAfterDate && saved.afterDate <= SCENES.expired.time.slice(0, 10)) {
+          afterDate = saved.afterDate;
+        }
         records = records.map(record => {
           const previous = saved.records.find(item => item && item.id === record.id);
           if (!previous || !Object.hasOwn(STATUS_LABELS, previous.status)) return record;
+          const confirmedAt = typeof previous.confirmedAt === 'string' ? previous.confirmedAt : record.confirmedAt;
+          const exitedAt = typeof previous.exitedAt === 'string' ? previous.exitedAt : '';
           return {
             ...record,
             status: previous.status,
-            confirmedAt: typeof previous.confirmedAt === 'string' ? previous.confirmedAt : record.confirmedAt,
-            exitedAt: typeof previous.exitedAt === 'string' ? previous.exitedAt : '',
+            confirmedAt,
+            exitedAt,
+            dailyActions: previous.dailyActions ?? { sign: confirmedAt.slice(0, 10), exit: exitedAt.slice(0, 10) },
             reasons: Array.isArray(previous.reasons) ? previous.reasons.filter(reason => Object.hasOwn(REASONS, reason)) : [],
             excludedFromActivity: record.kind === 'direct' && previous.excludedFromActivity === true
           };
@@ -134,6 +145,7 @@
             </div>
             <p class="pm-exit-secondary-copy" hidden></p>
           </div>
+          <p class="pm-exit-quota-warning" hidden></p>
           <label class="pm-exit-confirmation" hidden><input type="checkbox">我已了解退出影响</label>
         </div>
         <footer class="pm-dialog-footer"><button type="button" class="pm-button" data-pm-close>暂不退出</button><button type="button" class="pm-button pm-button-primary" data-pm-confirm-exit disabled>确认退出</button></footer>
@@ -145,7 +157,7 @@
         <footer class="pm-dialog-footer pm-view-footer"><button type="button" class="pm-button" data-pm-close>关 闭</button><button type="button" class="pm-button pm-button-primary" data-pm-confirm-sign hidden>确认协议</button></footer>
       </dialog>
       <dialog class="pm-dialog pm-jump-dialog" aria-labelledby="pmJumpTitle"><header class="pm-dialog-header"><h2 id="pmJumpTitle">入仓预约</h2><button type="button" class="pm-dialog-close" data-pm-close-jump aria-label="关闭入仓预约跳转示意">×</button></header><div class="pm-dialog-body"><h3>入仓预约跳转示意</h3><p>此处演示从退出协议提示进入商家后台「入仓预约」的路径。返回后可继续选择原因或确认退出协议。</p><p class="pm-document-notice">原型示例，不会创建真实入仓预约。</p></div><footer class="pm-dialog-footer"><button type="button" class="pm-button pm-button-primary" data-pm-close-jump>返回协议</button></footer></dialog>
-      <div class="pm-demo"><button type="button" class="pm-demo-toggle" aria-expanded="false" aria-controls="pmDemoPanel">原型演示</button><section class="pm-demo-panel" id="pmDemoPanel" aria-label="原型演示设置" hidden><h3>原型演示</h3><div class="pm-demo-scenes">${Object.entries(SCENES).map(([key, value]) => `<button type="button" class="pm-demo-scene" data-pm-scene="${key}" aria-pressed="${key === scene}">${value.label}</button>`).join('')}</div><p class="pm-demo-time"></p><p class="pm-demo-note">演示签署截止时间：${SIGNING_DEADLINE}。场景时间仅用于原型演示，正式时间待配置。</p><div class="pm-demo-reset"><button type="button" class="pm-button" data-pm-reset="signed">重置为已签署</button><button type="button" class="pm-button" data-pm-reset="unsigned">重置为未签署</button><button type="button" class="pm-button" data-pm-simulate-exclusion disabled>模拟直发违规剔除</button></div><p class="pm-demo-note">签署与退出只更新浏览器中的示例状态；协议正文为非约束性的演示内容。</p></section></div>
+      <div class="pm-demo"><button type="button" class="pm-demo-toggle" aria-expanded="false" aria-controls="pmDemoPanel">原型演示</button><section class="pm-demo-panel" id="pmDemoPanel" aria-label="原型演示设置" hidden><h3>原型演示</h3><div class="pm-demo-scenes">${Object.entries(SCENES).map(([key, value]) => `<button type="button" class="pm-demo-scene" data-pm-scene="${key}" aria-pressed="${key === scene}">${value.label}</button>`).join('')}</div><p class="pm-demo-time">当前演示时间：<time class="pm-demo-date"></time></p><p class="pm-demo-note">演示签署截止时间：${SIGNING_DEADLINE}。场景时间仅用于原型演示，正式时间待配置。</p><div class="pm-demo-reset"><button type="button" class="pm-button" data-pm-reset="signed">重置为已签署</button><button type="button" class="pm-button" data-pm-reset="unsigned">重置为未签署</button><button type="button" class="pm-button" data-pm-simulate-exclusion disabled>模拟直发违规剔除</button><button type="button" class="pm-button pm-demo-next-day" data-pm-next-day hidden>推进到次日</button></div><p class="pm-demo-note pm-demo-quota-note" hidden>活动开始后，每份协议每天可签署一次、退出一次。</p><p class="pm-demo-note">签署与退出只更新浏览器中的示例状态；协议正文为非约束性的演示内容。</p></section></div>
     `;
 
     const form = root.querySelector('.pm-filters');
@@ -160,6 +172,7 @@
     const exitBody = exitDialog.querySelector('.pm-dialog-body');
     const exitMainCopy = exitDialog.querySelector('.pm-exit-main-copy');
     const exitSecondaryCopy = exitDialog.querySelector('.pm-exit-secondary-copy');
+    const exitQuotaWarning = exitDialog.querySelector('.pm-exit-quota-warning');
     const exitConfirmation = exitDialog.querySelector('.pm-exit-confirmation');
     const exitAcknowledgement = exitConfirmation.querySelector('input');
     const exitButton = exitDialog.querySelector('[data-pm-confirm-exit]');
@@ -167,22 +180,45 @@
     const demoPanel = root.querySelector('.pm-demo-panel');
     const demoToggle = root.querySelector('.pm-demo-toggle');
     const simulateExclusionButton = demoPanel.querySelector('[data-pm-simulate-exclusion]');
+    const nextDayButton = demoPanel.querySelector('[data-pm-next-day]');
+    const demoDate = demoPanel.querySelector('.pm-demo-date');
+    const quotaNote = demoPanel.querySelector('.pm-demo-quota-note');
 
     function persist() {
       try {
-        const savedRecords = records.map(({ id, status, reasons, confirmedAt, exitedAt, excludedFromActivity }) => (
-          { id, status, reasons, confirmedAt, exitedAt, excludedFromActivity }
+        const savedRecords = records.map(({ id, status, reasons, confirmedAt, exitedAt, excludedFromActivity, dailyActions }) => (
+          { id, status, reasons, confirmedAt, exitedAt, excludedFromActivity, dailyActions }
         ));
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, records: savedRecords }));
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, afterDate, records: savedRecords }));
       } catch (_) { /* Interactions continue when storage is unavailable. */ }
     }
 
+    function demoTime() {
+      return scene === 'after' ? afterDate + SCENES.after.time.slice(10) : SCENES[scene].time;
+    }
+
     function isWithinSigningPeriod() {
-      return SCENES[scene].time <= SIGNING_DEADLINE;
+      return demoTime() <= SIGNING_DEADLINE;
+    }
+
+    function hasUsedQuota(record, action) {
+      return scene === 'after' && record.dailyActions?.[action] === afterDate;
+    }
+
+    function quotaHint(action) {
+      return QUOTA_HINTS[action] + (afterDate < deadlineDate ? '，请明日再试。' : '。');
+    }
+
+    function recordDailyAction(record, action) {
+      if (scene === 'after') record.dailyActions = { ...record.dailyActions, [action]: afterDate };
     }
 
     function canSign(record) {
-      return isWithinSigningPeriod() && record.status !== 'signed' && !record.excludedFromActivity;
+      return isWithinSigningPeriod() && record.status !== 'signed' && !record.excludedFromActivity && !hasUsedQuota(record, 'sign');
+    }
+
+    function canExit(record) {
+      return isWithinSigningPeriod() && record.status === 'signed' && !hasUsedQuota(record, 'exit');
     }
 
     function canSimulateExclusion(record) {
@@ -191,9 +227,8 @@
 
     function render() {
       const eligibleRecords = isWithinSigningPeriod() ? records : [];
-      const cutoff = SIGNING_DEADLINE.slice(0, 10);
       const filtered = eligibleRecords.filter(record => {
-        return (!filters.name || record.name.includes(filters.name)) && (!filters.type || record.id === filters.type) && (!filters.status || record.status === filters.status) && filters.limit !== 'limited' && (!filters.start || cutoff >= filters.start) && (!filters.end || cutoff <= filters.end);
+        return (!filters.name || record.name.includes(filters.name)) && (!filters.type || record.id === filters.type) && (!filters.status || record.status === filters.status) && filters.limit !== 'limited' && (!filters.start || deadlineDate >= filters.start) && (!filters.end || deadlineDate <= filters.end);
       });
       const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
       page = Math.min(page, pages);
@@ -205,14 +240,16 @@
         const viewAction = signed || blocked
           ? `<button type="button" class="pm-link" data-pm-action="view" data-protocol-id="${record.id}">查看</button>`
           : '';
+        const actionType = signed ? 'exit' : 'sign';
         let action;
-        if (signed) {
-          action = `<button type="button" class="pm-link" data-pm-action="exit" data-protocol-id="${record.id}">退出协议</button>`;
-        } else if (blocked) {
+        if (blocked) {
           const tooltipId = `pmResignBlocked-${record.id}`;
           action = `<span class="pm-sign-blocked" role="group" tabindex="0" aria-label="签署协议不可用" aria-describedby="${tooltipId}"><button type="button" class="pm-link" disabled>签署协议</button><span class="pm-sign-tooltip" id="${tooltipId}" role="tooltip">${RESIGN_BLOCKED_COPY}</span></span>`;
+        } else if (hasUsedQuota(record, actionType)) {
+          const hintId = `pmQuota-${record.id}`;
+          action = `<button type="button" class="pm-link" aria-describedby="${hintId}" disabled>${ACTION_LABELS[actionType]}</button><span class="pm-quota-hint" id="${hintId}" tabindex="-1">${quotaHint(actionType)}</span>`;
         } else {
-          action = `<button type="button" class="pm-link" data-pm-action="sign" data-protocol-id="${record.id}">签署协议</button>`;
+          action = `<button type="button" class="pm-link" data-pm-action="${actionType}" data-protocol-id="${record.id}">${ACTION_LABELS[actionType]}</button>`;
         }
         return `<tr data-protocol-id="${record.id}"><td>${record.name}</td><td>${record.name}</td><td>${record.createdAt}</td><td>不限制出价</td><td><span class="pm-status pm-status-${record.status}"${reasonTitle}>${STATUS_LABELS[record.status]}</span></td><td>${record.confirmedAt || '-'}</td><td><div class="pm-row-actions">${viewAction}${action}</div></td></tr>`;
       }).join('') : '<tr><td colspan="7" class="pm-empty"><div class="pm-empty-icon" aria-hidden="true">▱</div>暂无数据</td></tr>';
@@ -220,7 +257,12 @@
       const end = Math.min(page * pageSize, filtered.length);
       pagination.innerHTML = `<span class="pm-page-count">第 ${start}-${end} 条/总共 ${filtered.length} 条</span><button type="button" class="pm-page-arrow" aria-label="上一页" data-pm-page="${page - 1}" ${page === 1 ? 'disabled' : ''}>‹</button>${Array.from({ length: pages }, (_, index) => `<button type="button" class="pm-page-button" data-pm-page="${index + 1}"${index + 1 === page ? ' aria-current="page"' : ''}>${index + 1}</button>`).join('')}<button type="button" class="pm-page-arrow" aria-label="下一页" data-pm-page="${page + 1}" ${page === pages ? 'disabled' : ''}>›</button>`;
       simulateExclusionButton.disabled = !canSimulateExclusion(records.find(record => record.kind === 'direct'));
-      root.querySelector('.pm-demo-time').textContent = `当前演示时间：${SCENES[scene].time}`;
+      nextDayButton.hidden = scene !== 'after';
+      nextDayButton.disabled = !isWithinSigningPeriod();
+      quotaNote.hidden = scene !== 'after';
+      const currentTime = demoTime();
+      demoDate.textContent = currentTime;
+      demoDate.dateTime = currentTime.replace(' ', 'T');
       root.querySelectorAll('[data-pm-scene]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.pmScene === scene)));
     }
 
@@ -268,11 +310,13 @@
     }
 
     function openExit(record, target) {
-      if (!isWithinSigningPeriod()) return;
+      if (!canExit(record)) return;
       closeDialogs(false);
       activeRecord = record;
       opener = target;
       exitAgreementName.textContent = record.name;
+      exitQuotaWarning.hidden = record.excludedFromActivity || !hasUsedQuota(record, 'sign');
+      exitQuotaWarning.textContent = afterDate < deadlineDate ? '退出后，今天无法再次签署该协议。' : '退出后，无法在签署截止前再次签署该协议。';
       reasonMenu.innerHTML = allowedReasons(record).map(reason => `<label class="pm-reason-option"><input type="checkbox" value="${reason}"><span>${REASONS[reason]}</span></label>`).join('');
       updateExitCopy();
       exitDialog.showModal();
@@ -400,34 +444,45 @@
       closeJump();
     });
     function focusRecord(recordId) {
-      const button = tbody.querySelector(`[data-protocol-id="${recordId}"] :is([data-pm-action="view"], [data-pm-action="sign"])`);
-      if (button) button.focus();
+      const target = tbody.querySelector(`[data-protocol-id="${recordId}"] :is([data-pm-action="view"], [data-pm-action="sign"], .pm-quota-hint)`);
+      if (target) target.focus();
       else form.elements.name.focus();
     }
+    function finishAgreementAction(message) {
+      const recordId = activeRecord.id;
+      closeDialogs(false);
+      render();
+      focusRecord(recordId);
+      notify(message);
+    }
     exitButton.addEventListener('click', () => {
-      if (!exitDialog.open || !activeRecord || !isWithinSigningPeriod() || !selectedReasons.length || !exitAcknowledgement.checked) return;
+      if (!exitDialog.open || !activeRecord || !selectedReasons.length || !exitAcknowledgement.checked) return;
+      if (hasUsedQuota(activeRecord, 'exit')) {
+        finishAgreementAction(quotaHint('exit'));
+        return;
+      }
+      if (!canExit(activeRecord)) return;
       activeRecord.status = 'exited';
       activeRecord.reasons = [...selectedReasons];
-      activeRecord.exitedAt = SCENES[scene].time;
-      const recordId = activeRecord.id;
+      activeRecord.exitedAt = demoTime();
+      recordDailyAction(activeRecord, 'exit');
       persist();
-      closeDialogs(false);
-      render();
-      focusRecord(recordId);
-      notify('已退出协议');
+      finishAgreementAction('已退出协议');
     });
     signButton.addEventListener('click', () => {
-      if (!viewDialog.open || !activeRecord || viewerMode !== 'sign' || !canSign(activeRecord)) return;
+      if (!viewDialog.open || !activeRecord || viewerMode !== 'sign') return;
+      if (!activeRecord.excludedFromActivity && hasUsedQuota(activeRecord, 'sign')) {
+        finishAgreementAction(quotaHint('sign'));
+        return;
+      }
+      if (!canSign(activeRecord)) return;
       activeRecord.status = 'signed';
-      activeRecord.confirmedAt = SCENES[scene].time;
+      activeRecord.confirmedAt = demoTime();
       activeRecord.reasons = [];
       activeRecord.exitedAt = '';
-      const recordId = activeRecord.id;
+      recordDailyAction(activeRecord, 'sign');
       persist();
-      closeDialogs(false);
-      render();
-      focusRecord(recordId);
-      notify('协议签署成功（原型演示）');
+      finishAgreementAction('协议签署成功（原型演示）');
     });
     demoToggle.addEventListener('click', () => {
       demoPanel.hidden = !demoPanel.hidden;
@@ -442,6 +497,16 @@
       render();
       notify(`已切换至${SCENES[scene].label}演示场景`);
     }));
+    nextDayButton.addEventListener('click', () => {
+      if (scene !== 'after' || !isWithinSigningPeriod()) return;
+      closeDialogs(false);
+      const nextDate = new Date(`${afterDate}T00:00:00Z`);
+      nextDate.setUTCDate(nextDate.getUTCDate() + 1);
+      afterDate = nextDate.toISOString().slice(0, 10);
+      persist();
+      render();
+      notify(`演示日期已推进至 ${afterDate}`);
+    });
     simulateExclusionButton.addEventListener('click', () => {
       const directAgreement = records.find(record => record.kind === 'direct');
       if (!canSimulateExclusion(directAgreement)) return;
@@ -453,6 +518,7 @@
     root.querySelectorAll('[data-pm-reset]').forEach(button => button.addEventListener('click', () => {
       closeDialogs(false);
       const status = button.dataset.pmReset;
+      afterDate = firstAfterDate;
       records = SEED.map(record => ({ ...record, status, reasons: [], exitedAt: '', confirmedAt: status === 'signed' ? record.confirmedAt : '', excludedFromActivity: false }));
       filters = { name: '', type: '', status: '', start: '', end: '', limit: '' };
       form.reset();
