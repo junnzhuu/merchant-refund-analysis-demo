@@ -320,7 +320,7 @@
       opener = target;
       exitAgreementName.textContent = record.name;
       exitQuotaWarning.hidden = record.excludedFromActivity || !hasUsedQuota(record, 'sign');
-      exitQuotaWarning.textContent = afterDate < deadlineDate ? '退出后，当日无法再次签署该协议。' : '退出后，无法在签署截止前再次签署该协议。';
+      exitQuotaWarning.textContent = afterDate < deadlineDate ? '退出后，今日无法再次签署该协议。' : '退出后，无法在签署截止前再次签署该协议。';
       reasonMenu.innerHTML = allowedReasons(record).map(reason => `<label class="pm-reason-option"><input type="checkbox" value="${reason}"><span>${REASONS[reason]}</span></label>`).join('');
       updateExitCopy();
       exitDialog.showModal();
