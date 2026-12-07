@@ -23,6 +23,7 @@
   const LOGISTICS_LINK = '<a href="https://t1-stark.dewu.com/main/brandStraight/logisticsConfig" target="_blank" rel="noopener noreferrer">转得物配</a>';
   const WAREHOUSE_LINK = '<a href="#" data-pm-action="warehouse">转入仓发货</a>';
   const RESIGN_BLOCKED_COPY = '因违规被剔除出活动，无法再次签署该协议';
+  const RESIGN_QUOTA_TOOLTIP = '退出后当日无法再次签署，请明日重试';
   const DEFAULT_EXIT_COPY = '确定要退出该协议？退出后协议对应权益也会取消。';
   const EXIT_REWARD_LOSS = '不再享受得物平台提供的营销推广的奖励资源';
   const SHIPPING_EXIT_NOTICE = '若您确认退出，请关注平台在27年1月发布的春节发货时效调整公告！';
@@ -245,13 +246,12 @@
         const actionType = signed ? 'exit' : 'sign';
         const quotaReached = hasUsedQuota(record, actionType);
         let action;
-        if (blocked || (signed && quotaReached)) {
+        if (blocked || quotaReached) {
           const tooltipId = `pmActionBlocked-${record.id}`;
-          const tooltip = blocked ? RESIGN_BLOCKED_COPY : quotaHint(actionType);
+          let tooltip = quotaHint(actionType);
+          if (blocked) tooltip = RESIGN_BLOCKED_COPY;
+          else if (!signed && afterDate < deadlineDate) tooltip = RESIGN_QUOTA_TOOLTIP;
           action = `<span class="pm-action-blocked" role="group" tabindex="0" aria-label="${ACTION_LABELS[actionType]}不可用" aria-describedby="${tooltipId}"><button type="button" class="pm-link" disabled>${ACTION_LABELS[actionType]}</button><span class="pm-action-tooltip" id="${tooltipId}" role="tooltip">${tooltip}</span></span>`;
-        } else if (quotaReached) {
-          const hintId = `pmQuota-${record.id}`;
-          action = `<button type="button" class="pm-link" aria-describedby="${hintId}" disabled>${ACTION_LABELS[actionType]}</button><span class="pm-quota-hint" id="${hintId}" tabindex="-1">${quotaHint(actionType)}</span>`;
         } else {
           action = `<button type="button" class="pm-link" data-pm-action="${actionType}" data-protocol-id="${record.id}">${ACTION_LABELS[actionType]}</button>`;
         }
@@ -448,7 +448,7 @@
       closeJump();
     });
     function focusRecord(recordId) {
-      const target = tbody.querySelector(`[data-protocol-id="${recordId}"] :is([data-pm-action="view"], [data-pm-action="sign"], .pm-quota-hint)`);
+      const target = tbody.querySelector(`[data-protocol-id="${recordId}"] :is([data-pm-action="view"], [data-pm-action="sign"], .pm-action-blocked)`);
       if (target) target.focus();
       else form.elements.name.focus();
     }
