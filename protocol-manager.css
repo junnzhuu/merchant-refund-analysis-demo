@@ -396,6 +396,8 @@ body[data-demo-page="protocol-manager"] .rc-portal-floats [data-return-support]:
 #protocolManagerRoot .pm-table th:nth-child(5) { width: 12%; }
 #protocolManagerRoot .pm-table th:nth-child(6) { width: 18.8%; }
 #protocolManagerRoot .pm-table th:nth-child(7) { width: 6.9%; }
+#protocolManagerRoot .pm-table:has(.pm-quota-hint) th:nth-child(6) { width: 12%; }
+#protocolManagerRoot .pm-table:has(.pm-quota-hint) th:last-child { width: 13.6%; }
 
 #protocolManagerRoot .pm-table .pm-empty,
 #protocolManagerRoot .pm-table td[colspan] {
